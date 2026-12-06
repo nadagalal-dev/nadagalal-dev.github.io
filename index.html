@@ -293,62 +293,11 @@ nav a.active { border-bottom:2px solid var(--gold); }
   flex-shrink:0;
 }
 
-.wp-logo {
+.brand-logo img {
+  display:block;
   width:25px;
   height:25px;
-  border:2px solid #28799b;
-  border-radius:50%;
-  color:#28799b;
-  font-family:Georgia,serif;
-  font-size:17px;
-  font-weight:bold;
-  line-height:1;
-}
-
-.scratch-logo {
-  width:26px;
-  height:26px;
-  background:#f5a623;
-  border-radius:45% 45% 48% 48%;
-  color:white;
-  font-size:17px;
-  font-weight:bold;
-  position:relative;
-}
-
-.scratch-logo::before,
-.scratch-logo::after {
-  content:"";
-  position:absolute;
-  top:-4px;
-  width:9px;
-  height:10px;
-  background:#f5a623;
-  border-radius:3px 8px 0 0;
-}
-
-.scratch-logo::before {
-  left:2px;
-  transform:rotate(-20deg);
-}
-
-.scratch-logo::after {
-  right:2px;
-  transform:rotate(20deg);
-}
-
-.woo-logo {
-  color:#8955a5;
-  font-family:Georgia,serif;
-  font-size:24px;
-  font-weight:bold;
-  font-style:italic;
-}
-
-.code-logo {
-  color:var(--gold);
-  font-size:19px;
-  font-weight:700;
+  object-fit:contain;
 }
 
 /* SHARED SECTIONS */
@@ -543,7 +492,7 @@ section:not(.hero) { scroll-margin-top:90px; }
 
 .skills-grid {
   display:grid;
-  grid-template-columns:repeat(4,1fr);
+  grid-template-columns:repeat(3,1fr);
   gap:22px 13px;
   margin-top:27px;
 }
@@ -555,10 +504,14 @@ section:not(.hero) { scroll-margin-top:90px; }
   display:flex;
   align-items:center;
   justify-content:center;
-  color:var(--navy);
-  font-size:28px;
-  font-weight:700;
   margin-bottom:7px;
+}
+
+.skill-symbol img {
+  display:block;
+  width:30px;
+  height:30px;
+  object-fit:contain;
 }
 
 .skill-item span {
@@ -568,12 +521,7 @@ section:not(.hero) { scroll-margin-top:90px; }
   font-weight:600;
 }
 
-.skill-wordpress { color:#28799b; }
-.skill-woo { color:#8955a5; }
-.skill-html { color:#e46b3d; }
-.skill-css { color:#3676c5; }
-.skill-js { color:#c49a27; }
-.skill-scratch { color:#e9a52c; }
+/* ABOUT */
 
 .about-side .section-title { margin-bottom:14px; }
 
@@ -837,11 +785,12 @@ footer {
   }
 
   .skills-grid {
-    grid-template-columns:repeat(4,1fr);
+    grid-template-columns:repeat(3,1fr);
     gap:20px 9px;
   }
 
-  .skill-symbol { height:40px; font-size:25px; }
+  .skill-symbol { height:40px; }
+  .skill-symbol img { width:28px; height:28px; }
   .skill-item span { font-size:9px; }
   .about-text { font-size:12px; }
   .about-list li { font-size:10px; }
@@ -946,22 +895,30 @@ footer {
   <div class="container specialties-inner">
 
     <div class="specialty-item">
-      <span class="brand-logo wp-logo">W</span>
+      <span class="brand-logo">
+        <img src="https://cdn.simpleicons.org/wordpress/21759B" alt="WordPress">
+      </span>
       WordPress
     </div>
 
     <div class="specialty-item">
-      <span class="brand-logo woo-logo">W</span>
+      <span class="brand-logo">
+        <img src="https://cdn.simpleicons.org/woocommerce/96588A" alt="WooCommerce">
+      </span>
       WooCommerce
     </div>
 
     <div class="specialty-item">
-      <span class="brand-logo scratch-logo">S</span>
+      <span class="brand-logo">
+        <img src="https://cdn.simpleicons.org/scratch/4D97FF" alt="Scratch">
+      </span>
       Scratch
     </div>
 
     <div class="specialty-item">
-      <span class="brand-logo code-logo">&lt;/&gt;</span>
+      <span class="brand-logo">
+        <img src="https://cdn.simpleicons.org/html5/E34F26" alt="HTML5">
+      </span>
       HTML / CSS / JS
     </div>
 
@@ -1050,4 +1007,164 @@ footer {
         </div>
       </article>
 
+    </div>
   </div>
+</section>
+
+<!-- SKILLS + ABOUT -->
+
+<section class="profile-section">
+
+  <div class="container profile-layout">
+
+    <div class="skills-side" id="skills">
+      <div class="section-label">MY SKILLS</div>
+      <h2 class="section-title">Technical Skills</h2>
+
+      <div class="skills-grid">
+
+        <div class="skill-item">
+          <div class="skill-symbol">
+            <img src="https://cdn.simpleicons.org/wordpress/21759B" alt="WordPress">
+          </div>
+          <span>WordPress</span>
+        </div>
+
+        <div class="skill-item">
+          <div class="skill-symbol">
+            <img src="https://cdn.simpleicons.org/woocommerce/96588A" alt="WooCommerce">
+          </div>
+          <span>WooCommerce</span>
+        </div>
+
+        <div class="skill-item">
+          <div class="skill-symbol">
+            <img src="https://cdn.simpleicons.org/html5/E34F26" alt="HTML">
+          </div>
+          <span>HTML</span>
+        </div>
+
+        <div class="skill-item">
+          <div class="skill-symbol">
+            <img src="https://cdn.simpleicons.org/css3/1572B6" alt="CSS">
+          </div>
+          <span>CSS</span>
+        </div>
+
+        <div class="skill-item">
+          <div class="skill-symbol">
+            <img src="https://cdn.simpleicons.org/javascript/F7DF1E" alt="JavaScript">
+          </div>
+          <span>JavaScript</span>
+        </div>
+
+        <div class="skill-item">
+          <div class="skill-symbol">
+            <img src="https://cdn.simpleicons.org/scratch/4D97FF" alt="Scratch">
+          </div>
+          <span>Scratch</span>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="about-side" id="about">
+      <div class="section-label">GET TO KNOW ME</div>
+      <h2 class="section-title">About Me</h2>
+
+      <p class="about-text">
+        I'm Nada Galal, a Computer Science graduate with a passion for web
+        development and creative coding education. I love turning ideas into
+        functional websites and fun learning experiences for kids and beginners.
+      </p>
+
+      <ul class="about-list">
+        <li>Computer Science — Faculty of Specific Education</li>
+        <li>TOEFL Certified</li>
+        <li>Typing Speed: 38 WPM</li>
+        <li>Always learning and exploring new technologies</li>
+      </ul>
+
+      <a href="https://wa.me/201280559492"
+         target="_blank"
+         rel="noopener"
+         class="btn btn-outline small-btn">
+        Let's Connect &nbsp; →
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- TEACHING -->
+
+<section class="teaching" id="teaching">
+  <div class="container">
+
+    <div class="teaching-panel">
+      <div class="teaching-copy">
+        <div class="section-label">SHARING KNOWLEDGE</div>
+
+        <h2 class="section-title">
+          Teaching & Educational Projects
+        </h2>
+
+        <p>
+          Exploring the world of programming through Scratch and fun learning
+          activities. I believe technology becomes more exciting when people
+          learn by creating.
+        </p>
+      </div>
+
+      <div class="teaching-mark">✧</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+  <div class="container contact-inner">
+
+    <div>
+      <div class="section-label">LET'S CONNECT</div>
+      <h2 class="section-title">Get in Touch</h2>
+
+      <p>
+        Have a project, an idea, or an opportunity to discuss?
+        I'd be happy to hear from you.
+      </p>
+    </div>
+
+    <a href="mailto:YOUR-EMAIL@example.com" class="btn btn-primary">
+      Contact Me &nbsp; →
+    </a>
+
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+  <div class="container footer-inner">
+
+    <div class="footer-brand">
+      <span>NG</span> &nbsp; Nada Galal
+    </div>
+
+    <div class="footer-note">
+      Build · Teach · Inspire
+    </div>
+
+    <div>
+      © 2026 Nada Galal. All rights reserved.
+    </div>
+
+  </div>
+</footer>
+
+</body>
+</html>
