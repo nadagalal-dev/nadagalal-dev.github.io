@@ -294,17 +294,15 @@ nav a.active { border-bottom:2px solid var(--gold); }
 }
 
 .brand-logo img {
-  display:block;
   width:25px;
   height:25px;
   object-fit:contain;
+  display:block;
 }
 
-/* ENLARGED WOOCOMMERCE SPECIALTY ICON */
-
-.brand-logo img[src*="woocommerce"] {
-  width:46px;
-  height:40px;
+.brand-logo.woo-logo img {
+  width:37px;
+  height:37px;
   max-width:none;
 }
 
@@ -500,7 +498,7 @@ section:not(.hero) { scroll-margin-top:90px; }
 
 .skills-grid {
   display:grid;
-  grid-template-columns:repeat(3,1fr);
+  grid-template-columns:repeat(4,1fr);
   gap:22px 13px;
   margin-top:27px;
 }
@@ -512,22 +510,22 @@ section:not(.hero) { scroll-margin-top:90px; }
   display:flex;
   align-items:center;
   justify-content:center;
+  color:var(--navy);
+  font-size:28px;
+  font-weight:700;
   margin-bottom:7px;
 }
 
 .skill-symbol img {
-  display:block;
-  width:30px;
-  height:30px;
+  width:31px;
+  height:31px;
   object-fit:contain;
+  display:block;
 }
 
-/* ENLARGED WOOCOMMERCE SKILL ICON */
-
-.skill-symbol img[src*="woocommerce"] {
-  width:50px;
-  height:42px;
-  max-width:none;
+.skill-symbol.skill-woo img {
+  width:45px;
+  height:45px;
 }
 
 .skill-item span {
@@ -536,8 +534,6 @@ section:not(.hero) { scroll-margin-top:90px; }
   font-size:10px;
   font-weight:600;
 }
-
-/* ABOUT */
 
 .about-side .section-title { margin-bottom:14px; }
 
@@ -760,6 +756,8 @@ footer {
 
   .specialty-item { font-size:10px; gap:7px; }
   .brand-logo { width:24px; height:24px; }
+  .brand-logo img { width:23px; height:23px; }
+  .brand-logo.woo-logo img { width:34px; height:34px; }
 
   .projects { padding:58px 0 65px; }
 
@@ -801,18 +799,13 @@ footer {
   }
 
   .skills-grid {
-    grid-template-columns:repeat(3,1fr);
+    grid-template-columns:repeat(4,1fr);
     gap:20px 9px;
   }
 
-  .skill-symbol { height:40px; }
-  .skill-symbol img { width:28px; height:28px; }
-
-  .skill-symbol img[src*="woocommerce"] {
-    width:50px;
-    height:40px;
-  }
-
+  .skill-symbol { height:40px; font-size:25px; }
+  .skill-symbol img { width:29px; height:29px; }
+  .skill-symbol.skill-woo img { width:43px; height:43px; }
   .skill-item span { font-size:9px; }
   .about-text { font-size:12px; }
   .about-list li { font-size:10px; }
@@ -917,29 +910,29 @@ footer {
   <div class="container specialties-inner">
 
     <div class="specialty-item">
-      <span class="brand-logo">
-        <img src="https://cdn.simpleicons.org/wordpress/21759B" alt="WordPress">
+      <span class="brand-logo wp-logo">
+        <img src="Wordpress.png" alt="WordPress">
       </span>
       WordPress
     </div>
 
     <div class="specialty-item">
-      <span class="brand-logo">
-        <img src="https://cdn.simpleicons.org/woocommerce/96588A" alt="WooCommerce">
+      <span class="brand-logo woo-logo">
+        <img src="Woo.png" alt="WooCommerce">
       </span>
       WooCommerce
     </div>
 
     <div class="specialty-item">
-      <span class="brand-logo">
-        <img src="https://cdn.simpleicons.org/scratch/4D97FF" alt="Scratch">
+      <span class="brand-logo scratch-logo">
+        <img src="Scratch.png" alt="Scratch">
       </span>
       Scratch
     </div>
 
     <div class="specialty-item">
-      <span class="brand-logo">
-        <img src="https://cdn.simpleicons.org/html5/E34F26" alt="HTML5">
+      <span class="brand-logo code-logo">
+        <img src="Html5.png" alt="HTML5">
       </span>
       HTML / CSS / JS
     </div>
@@ -1046,45 +1039,55 @@ footer {
       <div class="skills-grid">
 
         <div class="skill-item">
-          <div class="skill-symbol">
-            <img src="https://cdn.simpleicons.org/wordpress/21759B" alt="WordPress">
+          <div class="skill-symbol skill-wordpress">
+            <img src="Wordpress.png" alt="WordPress">
           </div>
           <span>WordPress</span>
         </div>
 
         <div class="skill-item">
-          <div class="skill-symbol">
-            <img src="https://cdn.simpleicons.org/woocommerce/96588A" alt="WooCommerce">
+          <div class="skill-symbol skill-woo">
+            <img src="Woo.png" alt="WooCommerce">
           </div>
           <span>WooCommerce</span>
         </div>
 
         <div class="skill-item">
-          <div class="skill-symbol">
-            <img src="https://cdn.simpleicons.org/html5/E34F26" alt="HTML">
+          <div class="skill-symbol skill-html">
+            <img src="Html5.png" alt="HTML">
           </div>
           <span>HTML</span>
         </div>
 
         <div class="skill-item">
-          <div class="skill-symbol">
-            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="CSS">
+          <div class="skill-symbol skill-css">
+            <img src="Css3.png" alt="CSS">
           </div>
           <span>CSS</span>
         </div>
 
         <div class="skill-item">
-          <div class="skill-symbol">
-            <img src="https://cdn.simpleicons.org/javascript/F7DF1E" alt="JavaScript">
+          <div class="skill-symbol skill-js">
+            <img src="Javascript.png" alt="JavaScript">
           </div>
           <span>JavaScript</span>
         </div>
 
         <div class="skill-item">
-          <div class="skill-symbol">
-            <img src="https://cdn.simpleicons.org/scratch/4D97FF" alt="Scratch">
+          <div class="skill-symbol skill-scratch">
+            <img src="Scratch.png" alt="Scratch">
           </div>
           <span>Scratch</span>
+        </div>
+
+        <div class="skill-item">
+          <div class="skill-symbol">⌘</div>
+          <span>Git & GitHub</span>
+        </div>
+
+        <div class="skill-item">
+          <div class="skill-symbol">⚙</div>
+          <span>SEO Basics</span>
         </div>
 
       </div>
