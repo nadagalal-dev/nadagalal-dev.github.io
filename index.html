@@ -300,8 +300,8 @@ nav a.active { border-bottom:2px solid var(--gold); }
 }
 
 .brand-logo.woo-brand {
-  width:48px;
-  height:29px;
+  width:40px;
+  height:25px;
 }
 
 /* SHARED SECTIONS */
@@ -518,10 +518,19 @@ section:not(.hero) { scroll-margin-top:90px; }
   display:block;
 }
 
+/* WooCommerce balanced with the other skill icons */
 .skill-symbol.skill-woo img {
-  width:70px;
-  height:43px;
+  width:48px;
+  height:30px;
   max-width:100%;
+}
+
+/* GitHub and SEO uploaded icons */
+.skill-symbol.skill-github img,
+.skill-symbol.skill-seo img {
+  width:36px;
+  height:36px;
+  object-fit:contain;
 }
 
 .skill-item span {
@@ -529,13 +538,6 @@ section:not(.hero) { scroll-margin-top:90px; }
   color:var(--navy2);
   font-size:10px;
   font-weight:600;
-}
-
-.skill-github,
-.skill-seo {
-  color:var(--navy);
-  font-size:28px;
-  font-weight:700;
 }
 
 .about-side .section-title { margin-bottom:14px; }
@@ -759,7 +761,7 @@ footer {
 
   .specialty-item { font-size:10px; gap:7px; }
   .brand-logo { width:24px; height:24px; }
-  .brand-logo.woo-brand { width:43px; height:25px; }
+  .brand-logo.woo-brand { width:36px; height:23px; }
 
   .projects { padding:58px 0 65px; }
 
@@ -807,7 +809,18 @@ footer {
 
   .skill-symbol { height:40px; }
   .skill-symbol img { width:34px; height:34px; }
-  .skill-symbol.skill-woo img { width:64px; height:40px; }
+
+  .skill-symbol.skill-woo img {
+    width:44px;
+    height:28px;
+  }
+
+  .skill-symbol.skill-github img,
+  .skill-symbol.skill-seo img {
+    width:32px;
+    height:32px;
+  }
+
   .skill-item span { font-size:9px; }
   .about-text { font-size:12px; }
   .about-list li { font-size:10px; }
@@ -1083,12 +1096,16 @@ footer {
         </div>
 
         <div class="skill-item">
-          <div class="skill-symbol skill-github">⌘</div>
+          <div class="skill-symbol skill-github">
+            <img src="Git.png" alt="Git and GitHub">
+          </div>
           <span>Git & GitHub</span>
         </div>
 
         <div class="skill-item">
-          <div class="skill-symbol skill-seo">⚙</div>
+          <div class="skill-symbol skill-seo">
+            <img src="Seo.png" alt="SEO">
+          </div>
           <span>SEO Basics</span>
         </div>
 
