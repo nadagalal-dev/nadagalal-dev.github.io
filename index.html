@@ -300,6 +300,14 @@ nav a.active { border-bottom:2px solid var(--gold); }
   object-fit:contain;
 }
 
+/* ENLARGED WOOCOMMERCE SPECIALTY ICON */
+
+.brand-logo img[src*="woocommerce"] {
+  width:46px;
+  height:40px;
+  max-width:none;
+}
+
 /* SHARED SECTIONS */
 
 section:not(.hero) { scroll-margin-top:90px; }
@@ -512,6 +520,14 @@ section:not(.hero) { scroll-margin-top:90px; }
   width:30px;
   height:30px;
   object-fit:contain;
+}
+
+/* ENLARGED WOOCOMMERCE SKILL ICON */
+
+.skill-symbol img[src*="woocommerce"] {
+  width:50px;
+  height:42px;
+  max-width:none;
 }
 
 .skill-item span {
@@ -791,6 +807,12 @@ footer {
 
   .skill-symbol { height:40px; }
   .skill-symbol img { width:28px; height:28px; }
+
+  .skill-symbol img[src*="woocommerce"] {
+    width:50px;
+    height:40px;
+  }
+
   .skill-item span { font-size:9px; }
   .about-text { font-size:12px; }
   .about-list li { font-size:10px; }
@@ -1046,7 +1068,7 @@ footer {
 
         <div class="skill-item">
           <div class="skill-symbol">
-            <img src="https://cdn.simpleicons.org/css3/1572B6" alt="CSS">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg" alt="CSS">
           </div>
           <span>CSS</span>
         </div>
