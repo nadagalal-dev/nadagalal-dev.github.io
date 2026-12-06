@@ -285,8 +285,8 @@ nav a.active { border-bottom:2px solid var(--gold); }
 }
 
 .brand-logo {
-  width:27px;
-  height:27px;
+  width:29px;
+  height:29px;
   display:flex;
   align-items:center;
   justify-content:center;
@@ -294,16 +294,14 @@ nav a.active { border-bottom:2px solid var(--gold); }
 }
 
 .brand-logo img {
-  width:25px;
-  height:25px;
+  width:100%;
+  height:100%;
   object-fit:contain;
-  display:block;
 }
 
-.brand-logo.woo-logo img {
-  width:37px;
-  height:37px;
-  max-width:none;
+.brand-logo.woo-brand {
+  width:48px;
+  height:29px;
 }
 
 /* SHARED SECTIONS */
@@ -510,22 +508,20 @@ section:not(.hero) { scroll-margin-top:90px; }
   display:flex;
   align-items:center;
   justify-content:center;
-  color:var(--navy);
-  font-size:28px;
-  font-weight:700;
   margin-bottom:7px;
 }
 
 .skill-symbol img {
-  width:31px;
-  height:31px;
+  width:38px;
+  height:38px;
   object-fit:contain;
   display:block;
 }
 
 .skill-symbol.skill-woo img {
-  width:45px;
-  height:45px;
+  width:70px;
+  height:43px;
+  max-width:100%;
 }
 
 .skill-item span {
@@ -533,6 +529,13 @@ section:not(.hero) { scroll-margin-top:90px; }
   color:var(--navy2);
   font-size:10px;
   font-weight:600;
+}
+
+.skill-github,
+.skill-seo {
+  color:var(--navy);
+  font-size:28px;
+  font-weight:700;
 }
 
 .about-side .section-title { margin-bottom:14px; }
@@ -756,8 +759,7 @@ footer {
 
   .specialty-item { font-size:10px; gap:7px; }
   .brand-logo { width:24px; height:24px; }
-  .brand-logo img { width:23px; height:23px; }
-  .brand-logo.woo-logo img { width:34px; height:34px; }
+  .brand-logo.woo-brand { width:43px; height:25px; }
 
   .projects { padding:58px 0 65px; }
 
@@ -803,9 +805,9 @@ footer {
     gap:20px 9px;
   }
 
-  .skill-symbol { height:40px; font-size:25px; }
-  .skill-symbol img { width:29px; height:29px; }
-  .skill-symbol.skill-woo img { width:43px; height:43px; }
+  .skill-symbol { height:40px; }
+  .skill-symbol img { width:34px; height:34px; }
+  .skill-symbol.skill-woo img { width:64px; height:40px; }
   .skill-item span { font-size:9px; }
   .about-text { font-size:12px; }
   .about-list li { font-size:10px; }
@@ -889,7 +891,7 @@ footer {
         <a href="#projects" class="btn btn-primary">
           View My Projects &nbsp; →
         </a>
-        <a href="#contact" class="btn btn-outline">
+        <a href="https://wa.me/201280559492" target="_blank" rel="noopener" class="btn btn-outline">
           ✉ &nbsp; Contact Me
         </a>
       </div>
@@ -910,28 +912,28 @@ footer {
   <div class="container specialties-inner">
 
     <div class="specialty-item">
-      <span class="brand-logo wp-logo">
+      <span class="brand-logo">
         <img src="Wordpress.png" alt="WordPress">
       </span>
       WordPress
     </div>
 
     <div class="specialty-item">
-      <span class="brand-logo woo-logo">
+      <span class="brand-logo woo-brand">
         <img src="Woo.png" alt="WooCommerce">
       </span>
       WooCommerce
     </div>
 
     <div class="specialty-item">
-      <span class="brand-logo scratch-logo">
+      <span class="brand-logo">
         <img src="Scratch.png" alt="Scratch">
       </span>
       Scratch
     </div>
 
     <div class="specialty-item">
-      <span class="brand-logo code-logo">
+      <span class="brand-logo">
         <img src="Html5.png" alt="HTML5">
       </span>
       HTML / CSS / JS
@@ -1039,7 +1041,7 @@ footer {
       <div class="skills-grid">
 
         <div class="skill-item">
-          <div class="skill-symbol skill-wordpress">
+          <div class="skill-symbol">
             <img src="Wordpress.png" alt="WordPress">
           </div>
           <span>WordPress</span>
@@ -1053,40 +1055,40 @@ footer {
         </div>
 
         <div class="skill-item">
-          <div class="skill-symbol skill-html">
+          <div class="skill-symbol">
             <img src="Html5.png" alt="HTML">
           </div>
           <span>HTML</span>
         </div>
 
         <div class="skill-item">
-          <div class="skill-symbol skill-css">
+          <div class="skill-symbol">
             <img src="Css3.png" alt="CSS">
           </div>
           <span>CSS</span>
         </div>
 
         <div class="skill-item">
-          <div class="skill-symbol skill-js">
+          <div class="skill-symbol">
             <img src="Javascript.png" alt="JavaScript">
           </div>
           <span>JavaScript</span>
         </div>
 
         <div class="skill-item">
-          <div class="skill-symbol skill-scratch">
+          <div class="skill-symbol">
             <img src="Scratch.png" alt="Scratch">
           </div>
           <span>Scratch</span>
         </div>
 
         <div class="skill-item">
-          <div class="skill-symbol">⌘</div>
+          <div class="skill-symbol skill-github">⌘</div>
           <span>Git & GitHub</span>
         </div>
 
         <div class="skill-item">
-          <div class="skill-symbol">⚙</div>
+          <div class="skill-symbol skill-seo">⚙</div>
           <span>SEO Basics</span>
         </div>
 
@@ -1110,10 +1112,7 @@ footer {
         <li>Always learning and exploring new technologies</li>
       </ul>
 
-      <a href="https://wa.me/201280559492"
-         target="_blank"
-         rel="noopener"
-         class="btn btn-outline small-btn">
+      <a href="https://wa.me/201280559492" target="_blank" rel="noopener" class="btn btn-outline small-btn">
         Let's Connect &nbsp; →
       </a>
     </div>
@@ -1162,7 +1161,7 @@ footer {
       </p>
     </div>
 
-    <a href="mailto:YOUR-EMAIL@example.com" class="btn btn-primary">
+    <a href="https://wa.me/201280559492" target="_blank" rel="noopener" class="btn btn-primary">
       Contact Me &nbsp; →
     </a>
 
