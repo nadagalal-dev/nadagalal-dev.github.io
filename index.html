@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -41,8 +40,6 @@ body {
 
 a { text-decoration:none; color:inherit; }
 .container { width:min(1160px,90%); margin:auto; }
-
-/* HEADER */
 
 header {
   background:var(--navy);
@@ -109,8 +106,6 @@ nav a:hover,
 nav a.active { color:var(--gold); }
 
 nav a.active { border-bottom:2px solid var(--gold); }
-
-/* HERO */
 
 .hero {
   background:var(--cream);
@@ -257,8 +252,6 @@ nav a.active { border-bottom:2px solid var(--gold); }
   mask-image:radial-gradient(ellipse 80% 78% at center,#000 58%,rgba(0,0,0,.95) 72%,transparent 100%);
 }
 
-/* SPECIALTIES */
-
 .specialties {
   background:var(--white);
   border-top:1px solid var(--line);
@@ -304,8 +297,6 @@ nav a.active { border-bottom:2px solid var(--gold); }
   height:29px;
 }
 
-/* SHARED SECTIONS */
-
 section:not(.hero) { scroll-margin-top:90px; }
 
 .section-label {
@@ -331,8 +322,6 @@ section:not(.hero) { scroll-margin-top:90px; }
   font-size:13px;
   line-height:1.8;
 }
-
-/* PROJECTS */
 
 .projects {
   background:var(--white);
@@ -429,13 +418,6 @@ section:not(.hero) { scroll-margin-top:90px; }
   border-radius:5px;
 }
 
-.project-image-link {
-  display:block;
-  width:100%;
-  height:100%;
-  overflow:hidden;
-}
-
 .project-image {
   width:100%;
   height:100%;
@@ -445,6 +427,12 @@ section:not(.hero) { scroll-margin-top:90px; }
 }
 
 .project-card:hover .project-image { transform:scale(1.04); }
+
+.project-image-link {
+  display:block;
+  width:100%;
+  height:100%;
+}
 
 .project-content { padding:20px 20px 22px; }
 
@@ -481,8 +469,6 @@ section:not(.hero) { scroll-margin-top:90px; }
 }
 
 .project-link:hover { color:var(--gold); }
-
-/* SKILLS + ABOUT */
 
 .profile-section {
   background:var(--blue-soft);
@@ -526,8 +512,8 @@ section:not(.hero) { scroll-margin-top:90px; }
 }
 
 .skill-symbol.skill-woo img {
-  width:45px;
-  height:30px;
+  width:55px;
+  height:35px;
   max-width:100%;
 }
 
@@ -536,6 +522,13 @@ section:not(.hero) { scroll-margin-top:90px; }
   color:var(--navy2);
   font-size:10px;
   font-weight:600;
+}
+
+.skill-github,
+.skill-seo {
+  color:var(--navy);
+  font-size:28px;
+  font-weight:700;
 }
 
 .about-side .section-title { margin-bottom:14px; }
@@ -570,8 +563,6 @@ section:not(.hero) { scroll-margin-top:90px; }
   padding:0 17px;
   font-size:10px;
 }
-
-/* TEACHING */
 
 .teaching {
   background:var(--white);
@@ -615,8 +606,6 @@ section:not(.hero) { scroll-margin-top:90px; }
   opacity:.8;
 }
 
-/* CONTACT */
-
 .contact {
   background:var(--cream);
   padding:65px 0;
@@ -636,8 +625,6 @@ section:not(.hero) { scroll-margin-top:90px; }
   font-size:13px;
   line-height:1.9;
 }
-
-/* FOOTER */
 
 footer {
   background:var(--navy);
@@ -664,8 +651,6 @@ footer {
 .footer-note { color:rgba(255,255,255,.65); }
 .footer-note span { color:var(--gold); }
 
-/* TABLET */
-
 @media (max-width:900px) {
   .header-inner { min-height:72px; }
   nav { gap:16px; }
@@ -679,8 +664,6 @@ footer {
   .profile-layout { gap:35px; }
   .skills-side { padding-right:22px; }
 }
-
-/* MOBILE */
 
 @media (max-width:620px) {
   .container { width:89%; }
@@ -807,7 +790,7 @@ footer {
 
   .skill-symbol { height:40px; }
   .skill-symbol img { width:34px; height:34px; }
-  .skill-symbol.skill-woo img { width:42px; height:28px; }
+  .skill-symbol.skill-woo img { width:50px; height:33px; }
   .skill-item span { font-size:9px; }
   .about-text { font-size:12px; }
   .about-list li { font-size:10px; }
@@ -859,8 +842,6 @@ footer {
 
 <main>
 
-<!-- HERO -->
-
 <section class="hero" id="home">
   <div class="container hero-layout">
 
@@ -906,8 +887,6 @@ footer {
   </div>
 </section>
 
-<!-- SPECIALTIES -->
-
 <div class="specialties">
   <div class="container specialties-inner">
 
@@ -942,8 +921,6 @@ footer {
   </div>
 </div>
 
-<!-- FEATURED PROJECTS -->
-
 <section class="projects" id="projects">
   <div class="container">
 
@@ -961,8 +938,6 @@ footer {
     </div>
 
     <div class="projects-grid">
-
-      <!-- PROJECT 1 -->
 
       <article class="project-card">
         <div class="project-visual visual-store">
@@ -984,15 +959,14 @@ footer {
         </div>
       </article>
 
-      <!-- PROJECT 2: EL SHENNAWY -->
+      <!-- EL SHENNAWY: IMAGE AND PROJECT LINK BOTH OPEN THE WEBSITE -->
 
       <article class="project-card">
         <div class="project-visual">
           <a class="project-image-link"
              href="https://elshennawysite.wordpress.com/"
              target="_blank"
-             rel="noopener"
-             aria-label="Visit El Shennawy website">
+             rel="noopener">
             <img class="project-image"
                  src="el-shennawy-project.png"
                  alt="El Shennawy plumbing supplies website">
@@ -1013,8 +987,6 @@ footer {
         </div>
       </article>
 
-      <!-- PROJECT 3: MOTHERBOARD EXPLORER -->
-
       <article class="project-card">
         <div class="project-visual">
           <img class="project-image"
@@ -1033,4 +1005,164 @@ footer {
         </div>
       </article>
 
-    </di
+    </div>
+  </div>
+</section>
+
+<section class="profile-section">
+
+  <div class="container profile-layout">
+
+    <div class="skills-side" id="skills">
+      <div class="section-label">MY SKILLS</div>
+      <h2 class="section-title">Technical Skills</h2>
+
+      <div class="skills-grid">
+
+        <div class="skill-item">
+          <div class="skill-symbol">
+            <img src="Wordpress.png" alt="WordPress">
+          </div>
+          <span>WordPress</span>
+        </div>
+
+        <div class="skill-item">
+          <div class="skill-symbol skill-woo">
+            <img src="Woo.png" alt="WooCommerce">
+          </div>
+          <span>WooCommerce</span>
+        </div>
+
+        <div class="skill-item">
+          <div class="skill-symbol">
+            <img src="Html5.png" alt="HTML">
+          </div>
+          <span>HTML</span>
+        </div>
+
+        <div class="skill-item">
+          <div class="skill-symbol">
+            <img src="Css3.png" alt="CSS">
+          </div>
+          <span>CSS</span>
+        </div>
+
+        <div class="skill-item">
+          <div class="skill-symbol">
+            <img src="Javascript.png" alt="JavaScript">
+          </div>
+          <span>JavaScript</span>
+        </div>
+
+        <div class="skill-item">
+          <div class="skill-symbol">
+            <img src="Scratch.png" alt="Scratch">
+          </div>
+          <span>Scratch</span>
+        </div>
+
+        <div class="skill-item">
+          <div class="skill-symbol skill-github">⌘</div>
+          <span>Git & GitHub</span>
+        </div>
+
+        <div class="skill-item">
+          <div class="skill-symbol skill-seo">⚙</div>
+          <span>SEO Basics</span>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="about-side" id="about">
+      <div class="section-label">GET TO KNOW ME</div>
+      <h2 class="section-title">About Me</h2>
+
+      <p class="about-text">
+        I'm Nada Galal, a Computer Science graduate with a passion for web
+        development and creative coding education. I love turning ideas into
+        functional websites and fun learning experiences for kids and beginners.
+      </p>
+
+      <ul class="about-list">
+        <li>Computer Science — Faculty of Specific Education</li>
+        <li>TOEFL Certified</li>
+        <li>Typing Speed: 38 WPM</li>
+        <li>Always learning and exploring new technologies</li>
+      </ul>
+
+      <a href="https://wa.me/201280559492" target="_blank" rel="noopener" class="btn btn-outline small-btn">
+        Let's Connect &nbsp; →
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<section class="teaching" id="teaching">
+  <div class="container">
+
+    <div class="teaching-panel">
+      <div class="teaching-copy">
+        <div class="section-label">SHARING KNOWLEDGE</div>
+
+        <h2 class="section-title">
+          Teaching & Educational Projects
+        </h2>
+
+        <p>
+          Exploring the world of programming through Scratch and fun learning
+          activities. I believe technology becomes more exciting when people
+          learn by creating.
+        </p>
+      </div>
+
+      <div class="teaching-mark">✧</div>
+    </div>
+
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container contact-inner">
+
+    <div>
+      <div class="section-label">LET'S CONNECT</div>
+      <h2 class="section-title">Get in Touch</h2>
+
+      <p>
+        Have a project, an idea, or an opportunity to discuss?
+        I'd be happy to hear from you.
+      </p>
+    </div>
+
+    <a href="mailto:nadagalal243@gmail.com"
+       class="btn btn-primary">
+      Email Me &nbsp; →
+    </a>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container footer-inner">
+
+    <div class="footer-brand">
+      <span>NG</span> &nbsp; Nada Galal
+    </div>
+
+    <div class="footer-note">
+      Build · Teach · Inspire
+    </div>
+
+    <div>
+      © 2026 Nada Galal. All rights reserved.
+    </div>
+
+  </div>
+</footer>
+
+</body>
+</html>
