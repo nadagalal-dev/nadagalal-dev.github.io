@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -325,7 +326,7 @@ section:not(.hero) { scroll-margin-top:90px; }
 
 .projects {
   background:var(--white);
-  padding:75px 0 85px;
+  padding:75px 0 80px;
 }
 
 .projects-heading {
@@ -352,8 +353,10 @@ section:not(.hero) { scroll-margin-top:90px; }
 
 .projects-grid {
   display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:20px;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:22px;
+  max-width:950px;
+  margin:0 auto;
 }
 
 .project-card {
@@ -370,52 +373,12 @@ section:not(.hero) { scroll-margin-top:90px; }
 }
 
 .project-visual {
-  height:190px;
+  height:210px;
   position:relative;
   overflow:hidden;
   display:flex;
   align-items:center;
   justify-content:center;
-}
-
-.visual-store {
-  background:linear-gradient(135deg,#e8eee7,#f5eee1);
-}
-
-.store-window {
-  width:76%;
-  height:78%;
-  background:#fffefa;
-  border-radius:7px;
-  box-shadow:0 10px 24px rgba(20,43,70,.12);
-  padding:13px;
-  display:flex;
-  flex-direction:column;
-  gap:9px;
-}
-
-.store-top {
-  height:10px;
-  width:45%;
-  border-radius:10px;
-  background:var(--navy);
-}
-
-.store-photo {
-  flex:1;
-  border-radius:5px;
-  background:
-    radial-gradient(circle at 25% 45%,#d9a85c 0 12%,transparent 13%),
-    radial-gradient(circle at 53% 35%,#799b70 0 17%,transparent 18%),
-    radial-gradient(circle at 75% 60%,#bd7652 0 14%,transparent 15%),
-    linear-gradient(135deg,#dce6d4,#f0d9b8);
-}
-
-.store-lines {
-  height:7px;
-  width:65%;
-  background:#e6e1d7;
-  border-radius:5px;
 }
 
 .project-image {
@@ -470,6 +433,96 @@ section:not(.hero) { scroll-margin-top:90px; }
 
 .project-link:hover { color:var(--gold); }
 
+/* EDUCATION & CERTIFICATIONS */
+
+.education {
+  background:var(--cream);
+  padding:65px 0 70px;
+}
+
+.education-heading {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:24px;
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.education-heading::before,
+.education-heading::after {
+  content:"";
+  height:1px;
+  width:100px;
+  background:var(--gold);
+  opacity:.8;
+}
+
+.education-heading .section-title {
+  white-space:nowrap;
+  margin-bottom:5px;
+}
+
+.education-subtitle {
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+}
+
+.education-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.education-card {
+  min-height:112px;
+  background:rgba(255,254,250,.68);
+  border:1px solid rgba(231,223,209,.75);
+  border-radius:12px;
+  padding:22px 20px;
+  display:flex;
+  align-items:center;
+  gap:17px;
+  transition:.25s;
+}
+
+.education-card:hover {
+  transform:translateY(-3px);
+  box-shadow:0 10px 24px rgba(20,43,70,.06);
+}
+
+.education-icon {
+  width:48px;
+  height:48px;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--navy);
+}
+
+.education-icon svg {
+  width:43px;
+  height:43px;
+  fill:currentColor;
+}
+
+.education-card h3 {
+  color:var(--navy);
+  font-family:"Playfair Display",serif;
+  font-size:17px;
+  margin-bottom:5px;
+}
+
+.education-card p {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.7;
+}
+
+/* SKILLS & ABOUT */
+
 .profile-section {
   background:var(--blue-soft);
   padding:75px 0;
@@ -522,13 +575,6 @@ section:not(.hero) { scroll-margin-top:90px; }
   color:var(--navy2);
   font-size:10px;
   font-weight:600;
-}
-
-.skill-github,
-.skill-seo {
-  color:var(--navy);
-  font-size:28px;
-  font-weight:700;
 }
 
 .about-side .section-title { margin-bottom:14px; }
@@ -663,6 +709,8 @@ footer {
   .project-content { padding:17px; }
   .profile-layout { gap:35px; }
   .skills-side { padding-right:22px; }
+  .education-grid { gap:12px; }
+  .education-card { padding:18px 14px; gap:12px; }
 }
 
 @media (max-width:620px) {
@@ -744,7 +792,7 @@ footer {
   .brand-logo { width:24px; height:24px; }
   .brand-logo.woo-brand { width:43px; height:25px; }
 
-  .projects { padding:58px 0 65px; }
+  .projects { padding:58px 0 60px; }
 
   .projects-heading {
     align-items:flex-start;
@@ -768,6 +816,49 @@ footer {
   .project-visual { height:190px; }
   .project-content { padding:19px; }
   .project-content p { min-height:0; }
+
+  .education { padding:48px 0 52px; }
+
+  .education-heading {
+    gap:10px;
+    margin-bottom:23px;
+  }
+
+  .education-heading::before,
+  .education-heading::after {
+    width:22px;
+    flex-shrink:0;
+  }
+
+  .education-heading .section-title {
+    font-size:25px;
+    white-space:normal;
+  }
+
+  .education-subtitle { font-size:11px; }
+
+  .education-grid {
+    grid-template-columns:1fr;
+    gap:12px;
+  }
+
+  .education-card {
+    min-height:90px;
+    padding:17px 20px;
+  }
+
+  .education-icon {
+    width:43px;
+    height:43px;
+  }
+
+  .education-icon svg {
+    width:38px;
+    height:38px;
+  }
+
+  .education-card h3 { font-size:16px; }
+  .education-card p { font-size:10px; }
 
   .profile-section { padding:58px 0; }
 
@@ -939,27 +1030,7 @@ footer {
 
     <div class="projects-grid">
 
-      <article class="project-card">
-        <div class="project-visual visual-store">
-          <div class="store-window">
-            <div class="store-top"></div>
-            <div class="store-photo"></div>
-            <div class="store-lines"></div>
-          </div>
-        </div>
-
-        <div class="project-content">
-          <div class="project-category">WORDPRESS · WOOCOMMERCE</div>
-          <h3>Online Store Website</h3>
-          <p>
-            A responsive e-commerce website built with WordPress and WooCommerce,
-            with a clean design and smooth shopping experience.
-          </p>
-          <a href="#" class="project-link">View Project &nbsp; →</a>
-        </div>
-      </article>
-
-      <!-- EL SHENNAWY: IMAGE AND PROJECT LINK BOTH OPEN THE WEBSITE -->
+      <!-- EL SHENNAWY PROJECT -->
 
       <article class="project-card">
         <div class="project-visual">
@@ -987,6 +1058,8 @@ footer {
         </div>
       </article>
 
+      <!-- MOTHERBOARD EXPLORER PROJECT -->
+
       <article class="project-card">
         <div class="project-visual">
           <img class="project-image"
@@ -1002,6 +1075,65 @@ footer {
             through two playful levels of exploration and discovery.
           </p>
           <a href="#" class="project-link">View Project &nbsp; →</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION & CERTIFICATIONS -->
+
+<section class="education" id="education">
+  <div class="container">
+
+    <div class="education-heading">
+      <div>
+        <h2 class="section-title">Education & Certifications</h2>
+        <p class="education-subtitle">
+          My academic background and professional credentials
+        </p>
+      </div>
+    </div>
+
+    <div class="education-grid">
+
+      <article class="education-card">
+        <div class="education-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm-7 9.18V17c0 2.21 3.13 4 7 4s7-1.79 7-4v-4.82l-7 3.82-7-3.82z"/>
+          </svg>
+        </div>
+        <div>
+          <h3>Education</h3>
+          <p>Computer Science Graduate</p>
+          <p>Faculty of Specific Education</p>
+        </div>
+      </article>
+
+      <article class="education-card">
+        <div class="education-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20 6h-3V4a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zM9 4h6v2H9V4zm11 15H4V8h16v11zM10 10h4v2h-4z"/>
+          </svg>
+        </div>
+        <div>
+          <h3>Professional Experience</h3>
+          <p>Experience Certificates</p>
+          <p>Web Development & Technology Education</p>
+        </div>
+      </article>
+
+      <article class="education-card">
+        <div class="education-icon">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 1 9.8 3.2 6.7 2.8 5.3 5.6 2.5 7l.4 3.1L1 12l1.9 1.9-.4 3.1 2.8 1.4 1.4 2.8 3.1-.4L12 23l2.2-2.2 3.1.4 1.4-2.8 2.8-1.4-.4-3.1L23 12l-2.2-1.9.4-3.1-2.8-1.4L17 2.8l-3.1.4L12 1zm0 5a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm0 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/>
+          </svg>
+        </div>
+        <div>
+          <h3>Courses & Certifications</h3>
+          <p>TOEFL Certified</p>
+          <p>Professional Courses & Training</p>
         </div>
       </article>
 
@@ -1062,12 +1194,16 @@ footer {
         </div>
 
         <div class="skill-item">
-          <div class="skill-symbol skill-github">⌘</div>
+          <div class="skill-symbol">
+            <img src="Git.png" alt="Git and GitHub">
+          </div>
           <span>Git & GitHub</span>
         </div>
 
         <div class="skill-item">
-          <div class="skill-symbol skill-seo">⚙</div>
+          <div class="skill-symbol">
+            <img src="Seo.png" alt="SEO">
+          </div>
           <span>SEO Basics</span>
         </div>
 
