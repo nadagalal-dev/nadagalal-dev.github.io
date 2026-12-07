@@ -300,8 +300,8 @@ nav a.active { border-bottom:2px solid var(--gold); }
 }
 
 .brand-logo.woo-brand {
-  width:40px;
-  height:25px;
+  width:48px;
+  height:29px;
 }
 
 /* SHARED SECTIONS */
@@ -429,6 +429,13 @@ section:not(.hero) { scroll-margin-top:90px; }
   border-radius:5px;
 }
 
+.project-image-link {
+  display:block;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+}
+
 .project-image {
   width:100%;
   height:100%;
@@ -518,19 +525,10 @@ section:not(.hero) { scroll-margin-top:90px; }
   display:block;
 }
 
-/* WooCommerce balanced with the other skill icons */
 .skill-symbol.skill-woo img {
-  width:48px;
+  width:45px;
   height:30px;
   max-width:100%;
-}
-
-/* GitHub and SEO uploaded icons */
-.skill-symbol.skill-github img,
-.skill-symbol.skill-seo img {
-  width:36px;
-  height:36px;
-  object-fit:contain;
 }
 
 .skill-item span {
@@ -761,7 +759,7 @@ footer {
 
   .specialty-item { font-size:10px; gap:7px; }
   .brand-logo { width:24px; height:24px; }
-  .brand-logo.woo-brand { width:36px; height:23px; }
+  .brand-logo.woo-brand { width:43px; height:25px; }
 
   .projects { padding:58px 0 65px; }
 
@@ -809,18 +807,7 @@ footer {
 
   .skill-symbol { height:40px; }
   .skill-symbol img { width:34px; height:34px; }
-
-  .skill-symbol.skill-woo img {
-    width:44px;
-    height:28px;
-  }
-
-  .skill-symbol.skill-github img,
-  .skill-symbol.skill-seo img {
-    width:32px;
-    height:32px;
-  }
-
+  .skill-symbol.skill-woo img { width:42px; height:28px; }
   .skill-item span { font-size:9px; }
   .about-text { font-size:12px; }
   .about-list li { font-size:10px; }
@@ -997,13 +984,19 @@ footer {
         </div>
       </article>
 
-      <!-- PROJECT 2 -->
+      <!-- PROJECT 2: EL SHENNAWY -->
 
       <article class="project-card">
         <div class="project-visual">
-          <img class="project-image"
-               src="el-shennawy-project.png"
-               alt="El Shennawy plumbing supplies website">
+          <a class="project-image-link"
+             href="https://elshennawysite.wordpress.com/"
+             target="_blank"
+             rel="noopener"
+             aria-label="Visit El Shennawy website">
+            <img class="project-image"
+                 src="el-shennawy-project.png"
+                 alt="El Shennawy plumbing supplies website">
+          </a>
         </div>
 
         <div class="project-content">
@@ -1013,11 +1006,14 @@ footer {
             A business website for a plumbing supplies company, presenting
             services and business information in a clear layout.
           </p>
-          <a href="#" class="project-link">View Project &nbsp; →</a>
+          <a href="https://elshennawysite.wordpress.com/"
+             target="_blank"
+             rel="noopener"
+             class="project-link">View Project &nbsp; →</a>
         </div>
       </article>
 
-      <!-- PROJECT 3 -->
+      <!-- PROJECT 3: MOTHERBOARD EXPLORER -->
 
       <article class="project-card">
         <div class="project-visual">
@@ -1037,175 +1033,4 @@ footer {
         </div>
       </article>
 
-    </div>
-  </div>
-</section>
-
-<!-- SKILLS + ABOUT -->
-
-<section class="profile-section">
-
-  <div class="container profile-layout">
-
-    <div class="skills-side" id="skills">
-      <div class="section-label">MY SKILLS</div>
-      <h2 class="section-title">Technical Skills</h2>
-
-      <div class="skills-grid">
-
-        <div class="skill-item">
-          <div class="skill-symbol">
-            <img src="Wordpress.png" alt="WordPress">
-          </div>
-          <span>WordPress</span>
-        </div>
-
-        <div class="skill-item">
-          <div class="skill-symbol skill-woo">
-            <img src="Woo.png" alt="WooCommerce">
-          </div>
-          <span>WooCommerce</span>
-        </div>
-
-        <div class="skill-item">
-          <div class="skill-symbol">
-            <img src="Html5.png" alt="HTML">
-          </div>
-          <span>HTML</span>
-        </div>
-
-        <div class="skill-item">
-          <div class="skill-symbol">
-            <img src="Css3.png" alt="CSS">
-          </div>
-          <span>CSS</span>
-        </div>
-
-        <div class="skill-item">
-          <div class="skill-symbol">
-            <img src="Javascript.png" alt="JavaScript">
-          </div>
-          <span>JavaScript</span>
-        </div>
-
-        <div class="skill-item">
-          <div class="skill-symbol">
-            <img src="Scratch.png" alt="Scratch">
-          </div>
-          <span>Scratch</span>
-        </div>
-
-        <div class="skill-item">
-          <div class="skill-symbol skill-github">
-            <img src="Git.png" alt="Git and GitHub">
-          </div>
-          <span>Git & GitHub</span>
-        </div>
-
-        <div class="skill-item">
-          <div class="skill-symbol skill-seo">
-            <img src="Seo.png" alt="SEO">
-          </div>
-          <span>SEO Basics</span>
-        </div>
-
-      </div>
-    </div>
-
-    <div class="about-side" id="about">
-      <div class="section-label">GET TO KNOW ME</div>
-      <h2 class="section-title">About Me</h2>
-
-      <p class="about-text">
-        I'm Nada Galal, a Computer Science graduate with a passion for web
-        development and creative coding education. I love turning ideas into
-        functional websites and fun learning experiences for kids and beginners.
-      </p>
-
-      <ul class="about-list">
-        <li>Computer Science — Faculty of Specific Education</li>
-        <li>TOEFL Certified</li>
-        <li>Typing Speed: 38 WPM</li>
-        <li>Always learning and exploring new technologies</li>
-      </ul>
-
-      <a href="https://wa.me/201280559492" target="_blank" rel="noopener" class="btn btn-outline small-btn">
-        Let's Connect &nbsp; →
-      </a>
-    </div>
-
-  </div>
-</section>
-
-<!-- TEACHING -->
-
-<section class="teaching" id="teaching">
-  <div class="container">
-
-    <div class="teaching-panel">
-      <div class="teaching-copy">
-        <div class="section-label">SHARING KNOWLEDGE</div>
-
-        <h2 class="section-title">
-          Teaching & Educational Projects
-        </h2>
-
-        <p>
-          Exploring the world of programming through Scratch and fun learning
-          activities. I believe technology becomes more exciting when people
-          learn by creating.
-        </p>
-      </div>
-
-      <div class="teaching-mark">✧</div>
-    </div>
-
-  </div>
-</section>
-
-<!-- CONTACT -->
-
-<section class="contact" id="contact">
-  <div class="container contact-inner">
-
-    <div>
-      <div class="section-label">LET'S CONNECT</div>
-      <h2 class="section-title">Get in Touch</h2>
-
-      <p>
-        Have a project, an idea, or an opportunity to discuss?
-        I'd be happy to hear from you.
-      </p>
-    </div>
-
-    <a href="mailto:nadagalal243@gmail.com" class="btn btn-primary">
-      Email Me &nbsp; →
-    </a>
-
-  </div>
-</section>
-
-</main>
-
-<!-- FOOTER -->
-
-<footer>
-  <div class="container footer-inner">
-
-    <div class="footer-brand">
-      <span>NG</span> &nbsp; Nada Galal
-    </div>
-
-    <div class="footer-note">
-      Build · Teach · Inspire
-    </div>
-
-    <div>
-      © 2026 Nada Galal. All rights reserved.
-    </div>
-
-  </div>
-</footer>
-
-</body>
-</html>
+    </di
