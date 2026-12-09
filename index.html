@@ -473,6 +473,7 @@ section:not(.hero) { scroll-margin-top:90px; }
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:18px;
+  align-items:stretch;
 }
 
 .education-card {
@@ -482,7 +483,7 @@ section:not(.hero) { scroll-margin-top:90px; }
   border-radius:12px;
   padding:22px 20px;
   display:flex;
-  align-items:center;
+  align-items:flex-start;
   gap:17px;
   transition:.25s;
 }
@@ -512,13 +513,75 @@ section:not(.hero) { scroll-margin-top:90px; }
   color:var(--navy);
   font-family:"Playfair Display",serif;
   font-size:17px;
-  margin-bottom:5px;
+  margin-bottom:8px;
 }
 
 .education-card p {
   color:var(--muted);
   font-size:11px;
   line-height:1.7;
+}
+
+/* EXPERIENCE & CERTIFICATE LINKS */
+
+.education-card-content {
+  flex:1;
+  min-width:0;
+}
+
+.education-description {
+  color:var(--muted);
+  font-size:11px;
+  line-height:1.8;
+  margin-bottom:14px;
+}
+
+.certificate-list {
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  margin-top:13px;
+}
+
+.certificate-link {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:9px 10px;
+  border:1px solid var(--line);
+  border-radius:6px;
+  background:rgba(255,254,250,.8);
+  color:var(--navy2);
+  font-size:10px;
+  font-weight:600;
+  line-height:1.5;
+  transition:.2s;
+}
+
+.certificate-link:hover {
+  border-color:var(--gold);
+  background:var(--white);
+  color:var(--gold);
+}
+
+.pdf-icon {
+  width:25px;
+  height:25px;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:5px;
+  background:var(--blue-soft);
+  color:var(--navy);
+  font-size:9px;
+  font-weight:700;
+}
+
+.certificate-arrow {
+  margin-left:auto;
+  color:var(--gold);
+  font-size:13px;
 }
 
 /* SKILLS & ABOUT */
@@ -860,6 +923,9 @@ footer {
   .education-card h3 { font-size:16px; }
   .education-card p { font-size:10px; }
 
+  .certificate-list { gap:8px; }
+  .certificate-link { font-size:10px; padding:9px; }
+
   .profile-section { padding:58px 0; }
 
   .profile-layout {
@@ -1030,8 +1096,6 @@ footer {
 
     <div class="projects-grid">
 
-      <!-- EL SHENNAWY PROJECT -->
-
       <article class="project-card">
         <div class="project-visual">
           <a class="project-image-link"
@@ -1058,8 +1122,6 @@ footer {
         </div>
       </article>
 
-      <!-- MOTHERBOARD EXPLORER PROJECT -->
-
       <article class="project-card">
         <div class="project-visual">
           <img class="project-image"
@@ -1082,7 +1144,7 @@ footer {
   </div>
 </section>
 
-<!-- EDUCATION & CERTIFICATIONS -->
+<!-- EDUCATION & EXPERIENCE & CERTIFICATIONS -->
 
 <section class="education" id="education">
   <div class="container">
@@ -1091,12 +1153,14 @@ footer {
       <div>
         <h2 class="section-title">Education & Certifications</h2>
         <p class="education-subtitle">
-          My academic background and professional credentials
+          My academic background, professional experience and certifications
         </p>
       </div>
     </div>
 
     <div class="education-grid">
+
+      <!-- EDUCATION -->
 
       <article class="education-card">
         <div class="education-icon">
@@ -1104,12 +1168,14 @@ footer {
             <path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm-7 9.18V17c0 2.21 3.13 4 7 4s7-1.79 7-4v-4.82l-7 3.82-7-3.82z"/>
           </svg>
         </div>
-        <div>
+        <div class="education-card-content">
           <h3>Education</h3>
           <p>Computer Science Graduate</p>
           <p>Faculty of Specific Education</p>
         </div>
       </article>
+
+      <!-- PROFESSIONAL EXPERIENCE -->
 
       <article class="education-card">
         <div class="education-icon">
@@ -1117,12 +1183,46 @@ footer {
             <path d="M20 6h-3V4a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zM9 4h6v2H9V4zm11 15H4V8h16v11zM10 10h4v2h-4z"/>
           </svg>
         </div>
-        <div>
+
+        <div class="education-card-content">
           <h3>Professional Experience</h3>
-          <p>Experience Certificates</p>
-          <p>Web Development & Technology Education</p>
+
+          <p class="education-description">
+            Practical experience in IT-related work environments, along with
+            volunteering experience in a library setting.
+          </p>
+
+          <div class="certificate-list">
+
+            <a class="certificate-link"
+               href="child_library_experience.pdf"
+               target="_blank" rel="noopener">
+              <span class="pdf-icon">PDF</span>
+              <span>Child's Library</span>
+              <span class="certificate-arrow">↗</span>
+            </a>
+
+            <a class="certificate-link"
+               href="king_fish_experience.pdf"
+               target="_blank" rel="noopener">
+              <span class="pdf-icon">PDF</span>
+              <span>King Fish for Investment</span>
+              <span class="certificate-arrow">↗</span>
+            </a>
+
+            <a class="certificate-link"
+               href="ElTadamun_Hospital_experience.pdf"
+               target="_blank" rel="noopener">
+              <span class="pdf-icon">PDF</span>
+              <span>El Tadamun Hospital</span>
+              <span class="certificate-arrow">↗</span>
+            </a>
+
+          </div>
         </div>
       </article>
+
+      <!-- COURSES & CERTIFICATIONS -->
 
       <article class="education-card">
         <div class="education-icon">
@@ -1130,10 +1230,34 @@ footer {
             <path d="M12 1 9.8 3.2 6.7 2.8 5.3 5.6 2.5 7l.4 3.1L1 12l1.9 1.9-.4 3.1 2.8 1.4 1.4 2.8 3.1-.4L12 23l2.2-2.2 3.1.4 1.4-2.8 2.8-1.4-.4-3.1L23 12l-2.2-1.9.4-3.1-2.8-1.4L17 2.8l-3.1.4L12 1zm0 5a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm0 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/>
           </svg>
         </div>
-        <div>
+
+        <div class="education-card-content">
           <h3>Courses & Certifications</h3>
-          <p>TOEFL Certified</p>
-          <p>Professional Courses & Training</p>
+
+          <p class="education-description">
+            Professional learning and certifications that support my technical
+            knowledge and communication skills.
+          </p>
+
+          <div class="certificate-list">
+
+            <a class="certificate-link"
+               href="coding_fundamentals_certificate.pdf"
+               target="_blank" rel="noopener">
+              <span class="pdf-icon">PDF</span>
+              <span>Coding Fundamentals</span>
+              <span class="certificate-arrow">↗</span>
+            </a>
+
+            <a class="certificate-link"
+               href="toefl_certificate.pdf"
+               target="_blank" rel="noopener">
+              <span class="pdf-icon">PDF</span>
+              <span>TOEFL Certificate</span>
+              <span class="certificate-arrow">↗</span>
+            </a>
+
+          </div>
         </div>
       </article>
 
