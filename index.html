@@ -232,25 +232,24 @@ nav a.active { border-bottom:2px solid var(--gold); }
   color:white;
 }
 
+/* HERO IMAGE */
+
 .hero-visual {
   min-width:0;
-  min-height:390px;
   display:flex;
   align-items:center;
   justify-content:flex-end;
   margin-right:-25px;
+  overflow:visible;
 }
 
 .hero-image {
   display:block;
-  width:110%;
-  max-width:630px;
-  height:420px;
+  width:112%;
+  max-width:700px;
+  height:auto;
   object-fit:contain;
   object-position:right center;
-  mix-blend-mode:multiply;
-  -webkit-mask-image:radial-gradient(ellipse 80% 78% at center,#000 58%,rgba(0,0,0,.95) 72%,transparent 100%);
-  mask-image:radial-gradient(ellipse 80% 78% at center,#000 58%,rgba(0,0,0,.95) 72%,transparent 100%);
 }
 
 .specialties {
@@ -509,6 +508,11 @@ section:not(.hero) { scroll-margin-top:90px; }
   fill:currentColor;
 }
 
+.education-card-content {
+  flex:1;
+  min-width:0;
+}
+
 .education-card h3 {
   color:var(--navy);
   font-family:"Playfair Display",serif;
@@ -520,13 +524,6 @@ section:not(.hero) { scroll-margin-top:90px; }
   color:var(--muted);
   font-size:11px;
   line-height:1.7;
-}
-
-/* EXPERIENCE & CERTIFICATE LINKS */
-
-.education-card-content {
-  flex:1;
-  min-width:0;
 }
 
 .education-description {
@@ -766,8 +763,18 @@ footer {
   nav a { font-size:11px; }
   .hero { min-height:500px; }
   .hero-layout { grid-template-columns:1fr 1fr; gap:15px; }
-  .hero-visual { min-height:330px; margin-right:-15px; }
-  .hero-image { height:340px; }
+
+  .hero-visual {
+    min-height:0;
+    margin-right:-15px;
+  }
+
+  .hero-image {
+    width:110%;
+    max-width:650px;
+    height:auto;
+  }
+
   .projects-grid { gap:14px; }
   .project-content { padding:17px; }
   .profile-layout { gap:35px; }
@@ -832,15 +839,15 @@ footer {
   }
 
   .hero-visual {
-    min-height:250px;
+    min-height:0;
     margin:0;
     justify-content:center;
   }
 
   .hero-image {
-    width:100%;
-    height:265px;
-    max-width:100%;
+    width:112%;
+    max-width:none;
+    height:auto;
     object-position:center;
   }
 
@@ -1038,7 +1045,7 @@ footer {
     <div class="hero-visual">
       <img class="hero-image"
            src="Hero.png"
-           alt="Programming illustration">
+           alt="Web development and programming illustration">
     </div>
 
   </div>
