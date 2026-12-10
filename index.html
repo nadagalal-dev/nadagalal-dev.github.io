@@ -39,8 +39,17 @@ body {
   overflow-x:hidden;
 }
 
-a { text-decoration:none; color:inherit; }
-.container { width:min(1160px,90%); margin:auto; }
+a {
+  text-decoration:none;
+  color:inherit;
+}
+
+.container {
+  width:min(1160px,90%);
+  margin:auto;
+}
+
+/* HEADER */
 
 header {
   background:var(--navy);
@@ -104,9 +113,13 @@ nav a {
 }
 
 nav a:hover,
-nav a.active { color:var(--gold); }
+nav a.active {
+  color:var(--gold);
+}
 
-nav a.active { border-bottom:2px solid var(--gold); }
+nav a.active {
+  border-bottom:2px solid var(--gold);
+}
 
 /* HERO */
 
@@ -120,9 +133,9 @@ nav a.active { border-bottom:2px solid var(--gold); }
 
 .hero-layout {
   display:grid;
-  grid-template-columns:0.9fr 1.1fr;
+  grid-template-columns:0.95fr 1.05fr;
   align-items:stretch;
-  gap:15px;
+  gap:10px;
   padding-top:0;
   padding-bottom:0;
   min-height:620px;
@@ -151,6 +164,7 @@ nav a.active { border-bottom:2px solid var(--gold); }
   width:35px;
   height:1px;
   background:var(--gold);
+  flex-shrink:0;
 }
 
 .hero h1 {
@@ -240,6 +254,8 @@ nav a.active { border-bottom:2px solid var(--gold); }
   color:white;
 }
 
+/* HERO IMAGE - UPDATED */
+
 .hero-visual {
   min-width:0;
   min-height:620px;
@@ -247,15 +263,15 @@ nav a.active { border-bottom:2px solid var(--gold); }
   display:flex;
   align-items:center;
   justify-content:center;
-  margin-right:-45px;
+  margin-right:-5%;
+  position:relative;
 }
 
 .hero-image {
   display:block;
-  width:125%;
+  width:115%;
   max-width:none;
-  height:100%;
-  min-height:620px;
+  height:620px;
   object-fit:contain;
   object-position:center right;
   mix-blend-mode:multiply;
@@ -310,7 +326,9 @@ nav a.active { border-bottom:2px solid var(--gold); }
   height:29px;
 }
 
-section:not(.hero) { scroll-margin-top:90px; }
+section:not(.hero) {
+  scroll-margin-top:90px;
+}
 
 /* SECTION TITLES */
 
@@ -338,7 +356,7 @@ section:not(.hero) { scroll-margin-top:90px; }
   line-height:1.8;
 }
 
-/* PROJECTS */
+/* PROJECTS - UPDATED HORIZONTAL CARDS */
 
 .projects {
   background:var(--white);
@@ -350,10 +368,12 @@ section:not(.hero) { scroll-margin-top:90px; }
   justify-content:space-between;
   align-items:flex-end;
   gap:20px;
-  margin-bottom:32px;
+  margin-bottom:35px;
 }
 
-.projects-heading .section-intro { margin-top:5px; }
+.projects-heading .section-intro {
+  margin-top:5px;
+}
 
 .view-all {
   color:var(--navy);
@@ -365,76 +385,93 @@ section:not(.hero) { scroll-margin-top:90px; }
   transition:.2s;
 }
 
-.view-all:hover { color:var(--gold); }
+.view-all:hover {
+  color:var(--gold);
+}
 
 .projects-grid {
   display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:22px;
-  max-width:950px;
+  grid-template-columns:1fr;
+  gap:23px;
+  max-width:1060px;
   margin:0 auto;
 }
 
 .project-card {
+  display:grid;
+  grid-template-columns:42% 58%;
+  min-height:245px;
   background:var(--white);
   border:1px solid var(--line);
-  border-radius:9px;
+  border-radius:10px;
   overflow:hidden;
   transition:.3s ease;
 }
 
 .project-card:hover {
-  transform:translateY(-5px);
+  transform:translateY(-4px);
   box-shadow:0 14px 30px rgba(20,43,70,.09);
 }
 
 .project-visual {
-  height:210px;
+  height:100%;
+  min-height:245px;
   position:relative;
   overflow:hidden;
   display:flex;
   align-items:center;
   justify-content:center;
+  background:var(--blue-soft);
 }
 
 .project-image {
   width:100%;
   height:100%;
+  min-height:245px;
   object-fit:cover;
   display:block;
   transition:transform .4s;
 }
 
-.project-card:hover .project-image { transform:scale(1.04); }
+.project-card:hover .project-image {
+  transform:scale(1.04);
+}
 
 .project-image-link {
   display:block;
   width:100%;
   height:100%;
+  min-height:245px;
 }
 
-.project-content { padding:20px 20px 22px; }
+.project-content {
+  padding:30px 35px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:flex-start;
+}
 
 .project-category {
   color:var(--gold);
   font-size:9px;
   font-weight:700;
   letter-spacing:1.5px;
-  margin-bottom:9px;
+  margin-bottom:12px;
 }
 
 .project-content h3 {
   color:var(--navy);
   font-family:"Playfair Display",serif;
-  font-size:19px;
-  margin-bottom:8px;
+  font-size:23px;
+  margin-bottom:12px;
 }
 
 .project-content p {
   color:var(--muted);
   font-size:12px;
-  line-height:1.8;
-  min-height:62px;
+  line-height:1.9;
+  max-width:480px;
 }
 
 .project-link {
@@ -444,10 +481,13 @@ section:not(.hero) { scroll-margin-top:90px; }
   color:var(--navy);
   font-size:11px;
   font-weight:700;
-  margin-top:14px;
+  margin-top:20px;
+  transition:.2s;
 }
 
-.project-link:hover { color:var(--gold); }
+.project-link:hover {
+  color:var(--gold);
+}
 
 /* EDUCATION & CERTIFICATIONS */
 
@@ -626,7 +666,10 @@ section:not(.hero) { scroll-margin-top:90px; }
   margin-top:27px;
 }
 
-.skill-item { text-align:center; min-width:0; }
+.skill-item {
+  text-align:center;
+  min-width:0;
+}
 
 .skill-symbol {
   height:47px;
@@ -656,7 +699,9 @@ section:not(.hero) { scroll-margin-top:90px; }
   font-weight:600;
 }
 
-.about-side .section-title { margin-bottom:14px; }
+.about-side .section-title {
+  margin-bottom:14px;
+}
 
 .about-text {
   color:var(--muted);
@@ -710,9 +755,13 @@ section:not(.hero) { scroll-margin-top:90px; }
   overflow:hidden;
 }
 
-.teaching-copy { max-width:650px; }
+.teaching-copy {
+  max-width:650px;
+}
 
-.teaching-panel .section-title { font-size:30px; }
+.teaching-panel .section-title {
+  font-size:30px;
+}
 
 .teaching-panel p {
   color:var(--muted);
@@ -778,50 +827,106 @@ footer {
   font-size:17px;
 }
 
-.footer-brand span { color:var(--gold); }
-.footer-note { color:rgba(255,255,255,.65); }
-.footer-note span { color:var(--gold); }
+.footer-brand span {
+  color:var(--gold);
+}
+
+.footer-note {
+  color:rgba(255,255,255,.65);
+}
+
+.footer-note span {
+  color:var(--gold);
+}
 
 /* TABLET */
 
 @media (max-width:900px) {
-  .header-inner { min-height:72px; }
-  nav { gap:16px; }
-  nav a { font-size:11px; }
+
+  .header-inner {
+    min-height:72px;
+  }
+
+  nav {
+    gap:16px;
+  }
+
+  nav a {
+    font-size:11px;
+  }
 
   .hero {
     min-height:500px;
   }
 
   .hero-layout {
-    grid-template-columns:1fr 1fr;
-    gap:10px;
+    grid-template-columns:0.95fr 1.05fr;
+    gap:5px;
     min-height:500px;
   }
 
-  .hero-copy { padding:35px 0; }
+  .hero-copy {
+    padding:35px 0;
+  }
 
   .hero-visual {
     min-height:500px;
-    margin-right:-25px;
+    margin-right:-4%;
   }
 
   .hero-image {
-    min-height:500px;
+    width:120%;
+    height:500px;
   }
 
-  .projects-grid { gap:14px; }
-  .project-content { padding:17px; }
-  .profile-layout { gap:35px; }
-  .skills-side { padding-right:22px; }
-  .education-grid { gap:12px; }
-  .education-card { padding:18px 14px; gap:12px; }
+  .projects-grid {
+    gap:18px;
+  }
+
+  .project-card {
+    grid-template-columns:40% 60%;
+    min-height:220px;
+  }
+
+  .project-visual,
+  .project-image,
+  .project-image-link {
+    min-height:220px;
+  }
+
+  .project-content {
+    padding:23px;
+  }
+
+  .project-content h3 {
+    font-size:20px;
+  }
+
+  .profile-layout {
+    gap:35px;
+  }
+
+  .skills-side {
+    padding-right:22px;
+  }
+
+  .education-grid {
+    gap:12px;
+  }
+
+  .education-card {
+    padding:18px 14px;
+    gap:12px;
+  }
 }
 
 /* MOBILE */
 
 @media (max-width:620px) {
-  .container { width:89%; }
+
+  .container {
+    width:89%;
+  }
 
   .header-inner {
     flex-wrap:wrap;
@@ -829,8 +934,13 @@ footer {
     padding:12px 0 8px;
   }
 
-  .logo { font-size:26px; }
-  .brand-name { font-size:18px; }
+  .logo {
+    font-size:26px;
+  }
+
+  .brand-name {
+    font-size:18px;
+  }
 
   nav {
     width:100%;
@@ -840,8 +950,15 @@ footer {
     padding-bottom:5px;
   }
 
-  nav::-webkit-scrollbar { display:none; }
-  nav a { font-size:10px; }
+  nav::-webkit-scrollbar {
+    display:none;
+  }
+
+  nav a {
+    font-size:10px;
+  }
+
+  /* MOBILE HERO */
 
   .hero {
     min-height:auto;
@@ -865,16 +982,27 @@ footer {
     margin-bottom:17px;
   }
 
-  .greeting { font-size:45px; }
+  .greeting {
+    font-size:45px;
+  }
 
   .hero-name {
     font-size:clamp(48px,13vw,64px);
     letter-spacing:-1.5px;
   }
 
-  .degree { font-size:16px; }
-  .specialty { font-size:11px; }
-  .hero-description { font-size:12px; margin-bottom:20px; }
+  .degree {
+    font-size:16px;
+  }
+
+  .specialty {
+    font-size:11px;
+  }
+
+  .hero-description {
+    font-size:12px;
+    margin-bottom:20px;
+  }
 
   .btn {
     min-height:43px;
@@ -898,43 +1026,95 @@ footer {
     object-position:center;
   }
 
-  .specialties { padding:19px 0; }
+  /* MOBILE SPECIALTIES */
+
+  .specialties {
+    padding:19px 0;
+  }
 
   .specialties-inner {
     gap:15px 22px;
     justify-content:center;
   }
 
-  .specialty-item { font-size:10px; gap:7px; }
-  .brand-logo { width:24px; height:24px; }
-  .brand-logo.woo-brand { width:43px; height:25px; }
+  .specialty-item {
+    font-size:10px;
+    gap:7px;
+  }
 
-  .projects { padding:58px 0 60px; }
+  .brand-logo {
+    width:24px;
+    height:24px;
+  }
+
+  .brand-logo.woo-brand {
+    width:43px;
+    height:25px;
+  }
+
+  /* MOBILE PROJECTS */
+
+  .projects {
+    padding:58px 0 60px;
+  }
 
   .projects-heading {
     align-items:flex-start;
     margin-bottom:25px;
   }
 
-  .projects-heading .section-title { font-size:30px; }
+  .projects-heading .section-title {
+    font-size:30px;
+  }
 
   .projects-heading .section-intro {
     font-size:11px;
     max-width:250px;
   }
 
-  .view-all { font-size:10px; margin-top:25px; }
+  .view-all {
+    font-size:10px;
+    margin-top:25px;
+  }
 
   .projects-grid {
     grid-template-columns:1fr;
     gap:18px;
   }
 
-  .project-visual { height:190px; }
-  .project-content { padding:19px; }
-  .project-content p { min-height:0; }
+  .project-card {
+    grid-template-columns:1fr;
+    min-height:auto;
+  }
 
-  .education { padding:48px 0 52px; }
+  .project-visual {
+    height:205px;
+    min-height:205px;
+  }
+
+  .project-image,
+  .project-image-link {
+    height:205px;
+    min-height:205px;
+  }
+
+  .project-content {
+    padding:20px;
+  }
+
+  .project-content h3 {
+    font-size:19px;
+  }
+
+  .project-content p {
+    font-size:12px;
+  }
+
+  /* MOBILE EDUCATION */
+
+  .education {
+    padding:48px 0 52px;
+  }
 
   .education-heading {
     gap:10px;
@@ -952,7 +1132,9 @@ footer {
     white-space:normal;
   }
 
-  .education-subtitle { font-size:11px; }
+  .education-subtitle {
+    font-size:11px;
+  }
 
   .education-grid {
     grid-template-columns:1fr;
@@ -974,13 +1156,28 @@ footer {
     height:38px;
   }
 
-  .education-card h3 { font-size:16px; }
-  .education-card p { font-size:10px; }
+  .education-card h3 {
+    font-size:16px;
+  }
 
-  .certificate-list { gap:8px; }
-  .certificate-link { font-size:10px; padding:9px; }
+  .education-card p {
+    font-size:10px;
+  }
 
-  .profile-section { padding:58px 0; }
+  .certificate-list {
+    gap:8px;
+  }
+
+  .certificate-link {
+    font-size:10px;
+    padding:9px;
+  }
+
+  /* MOBILE SKILLS & ABOUT */
+
+  .profile-section {
+    padding:58px 0;
+  }
 
   .profile-layout {
     grid-template-columns:1fr;
@@ -999,27 +1196,70 @@ footer {
     gap:20px 9px;
   }
 
-  .skill-symbol { height:40px; }
-  .skill-symbol img { width:34px; height:34px; }
-  .skill-symbol.skill-woo img { width:50px; height:33px; }
-  .skill-item span { font-size:9px; }
-  .about-text { font-size:12px; }
-  .about-list li { font-size:10px; }
+  .skill-symbol {
+    height:40px;
+  }
 
-  .teaching { padding:48px 0; }
+  .skill-symbol img {
+    width:34px;
+    height:34px;
+  }
+
+  .skill-symbol.skill-woo img {
+    width:50px;
+    height:33px;
+  }
+
+  .skill-item span {
+    font-size:9px;
+  }
+
+  .about-text {
+    font-size:12px;
+  }
+
+  .about-list li {
+    font-size:10px;
+  }
+
+  /* MOBILE TEACHING */
+
+  .teaching {
+    padding:48px 0;
+  }
 
   .teaching-panel {
     padding:29px 23px;
     min-height:auto;
   }
 
-  .teaching-panel .section-title { font-size:25px; }
-  .teaching-panel p { font-size:11px; }
-  .teaching-mark { display:none; }
+  .teaching-panel .section-title {
+    font-size:25px;
+  }
 
-  .contact { padding:55px 0; }
-  .contact-inner { align-items:flex-start; }
-  .contact-inner p { font-size:12px; }
+  .teaching-panel p {
+    font-size:11px;
+  }
+
+  .teaching-mark {
+    display:none;
+  }
+
+  /* MOBILE CONTACT */
+
+  .contact {
+    padding:55px 0;
+  }
+
+  .contact-inner {
+    align-items:flex-start;
+  }
+
+  .contact-inner p {
+    font-size:12px;
+  }
+
+  /* MOBILE FOOTER */
 
   .footer-inner {
     flex-direction:column;
@@ -1027,6 +1267,36 @@ footer {
     gap:9px;
   }
 }
+
+/* EXTRA SMALL SCREENS */
+
+@media (max-width:380px) {
+
+  .hero-name {
+    font-size:45px;
+  }
+
+  .hero-eyebrow {
+    letter-spacing:1px;
+  }
+
+  .hero-buttons {
+    gap:8px;
+  }
+
+  .btn {
+    padding:0 12px;
+  }
+
+  .project-content {
+    padding:17px;
+  }
+
+  .education-heading .section-title {
+    font-size:22px;
+  }
+}
+
 </style>
 </head>
 
@@ -1034,6 +1304,7 @@ footer {
 
 <header>
   <div class="container header-inner">
+
     <a href="#home" class="brand">
       <span class="logo">NG</span>
       <span class="brand-divider"></span>
@@ -1048,28 +1319,36 @@ footer {
       <a href="#teaching">Teaching</a>
       <a href="#contact">Contact</a>
     </nav>
+
   </div>
 </header>
 
 <main>
 
+<!-- HERO -->
+
 <section class="hero" id="home">
+
   <div class="container hero-layout">
 
     <div class="hero-copy">
+
       <div class="hero-eyebrow">
         WEB DEVELOPMENT · TECHNOLOGY EDUCATION
       </div>
 
       <h1>
         <span class="greeting">Hello, I'm</span>
+
         <span class="hero-name">
           <span class="nada">Nada</span>
           <span class="galal">Galal</span>
         </span>
       </h1>
 
-      <div class="degree">Computer Science Graduate</div>
+      <div class="degree">
+        Computer Science Graduate
+      </div>
 
       <div class="specialty">
         Web Developer | WordPress & WooCommerce Specialist
@@ -1080,25 +1359,38 @@ footer {
       </p>
 
       <div class="hero-buttons">
+
         <a href="#projects" class="btn btn-primary">
           View My Projects &nbsp; →
         </a>
-        <a href="https://wa.me/201280559492" target="_blank" rel="noopener" class="btn btn-outline">
+
+        <a href="https://wa.me/201280559492"
+           target="_blank"
+           rel="noopener"
+           class="btn btn-outline">
           ✉ &nbsp; Contact Me
         </a>
+
       </div>
+
     </div>
 
     <div class="hero-visual">
+
       <img class="hero-image"
            src="Hero.png"
            alt="Programming illustration">
+
     </div>
 
   </div>
+
 </section>
 
+<!-- SPECIALTIES -->
+
 <div class="specialties">
+
   <div class="container specialties-inner">
 
     <div class="specialty-item">
@@ -1130,86 +1422,140 @@ footer {
     </div>
 
   </div>
+
 </div>
 
+<!-- PROJECTS -->
+
 <section class="projects" id="projects">
+
   <div class="container">
 
     <div class="projects-heading">
+
       <div>
         <div class="section-label">MY WORK</div>
-        <h2 class="section-title">Featured Projects</h2>
+
+        <h2 class="section-title">
+          Featured Projects
+        </h2>
+
         <p class="section-intro">
           A selection of my recent web and coding projects. Each project reflects
           my passion for creating useful and engaging digital experiences.
         </p>
       </div>
 
-      <a href="#contact" class="view-all">View All Projects &nbsp; →</a>
+      <a href="#contact" class="view-all">
+        View All Projects &nbsp; →
+      </a>
+
     </div>
 
     <div class="projects-grid">
 
+      <!-- PROJECT 1 -->
+
       <article class="project-card">
+
         <div class="project-visual">
+
           <a class="project-image-link"
              href="https://elshennawysite.wordpress.com/"
              target="_blank"
              rel="noopener">
+
             <img class="project-image"
                  src="el-shennawy-project.png"
                  alt="El Shennawy plumbing supplies website">
+
           </a>
+
         </div>
 
         <div class="project-content">
-          <div class="project-category">WORDPRESS · BUSINESS WEBSITE</div>
+
+          <div class="project-category">
+            WORDPRESS · BUSINESS WEBSITE
+          </div>
+
           <h3>El Shennawy Website</h3>
+
           <p>
             A business website for a plumbing supplies company, presenting
             services and business information in a clear layout.
           </p>
+
           <a href="https://elshennawysite.wordpress.com/"
              target="_blank"
              rel="noopener"
-             class="project-link">View Project &nbsp; →</a>
+             class="project-link">
+            View Project &nbsp; →
+          </a>
+
         </div>
+
       </article>
 
+      <!-- PROJECT 2 -->
+
       <article class="project-card">
+
         <div class="project-visual">
+
           <img class="project-image"
                src="motherboard-project.png"
                alt="Motherboard Explorer Scratch educational game">
+
         </div>
 
         <div class="project-content">
-          <div class="project-category">SCRATCH · EDUCATION</div>
+
+          <div class="project-category">
+            SCRATCH · EDUCATION
+          </div>
+
           <h3>Motherboard Explorer</h3>
+
           <p>
             An interactive Scratch game that introduces motherboard components
             through two playful levels of exploration and discovery.
           </p>
-          <a href="#" class="project-link">View Project &nbsp; →</a>
+
+          <a href="#" class="project-link">
+            View Project &nbsp; →
+          </a>
+
         </div>
+
       </article>
 
     </div>
+
   </div>
+
 </section>
 
 <!-- EDUCATION & EXPERIENCE & CERTIFICATIONS -->
 
 <section class="education" id="education">
+
   <div class="container">
 
     <div class="education-heading">
+
       <div>
-        <h2 class="section-title">Education & Certifications</h2>
+
+        <h2 class="section-title">
+          Education & Certifications
+        </h2>
+
         <p class="education-subtitle">
           My academic background, professional experience and certifications
         </p>
+
       </div>
+
     </div>
 
     <div class="education-grid">
@@ -1217,28 +1563,40 @@ footer {
       <!-- EDUCATION -->
 
       <article class="education-card">
+
         <div class="education-icon">
+
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm-7 9.18V17c0 2.21 3.13 4 7 4s7-1.79 7-4v-4.82l-7 3.82-7-3.82z"/>
           </svg>
+
         </div>
+
         <div class="education-card-content">
+
           <h3>Education</h3>
+
           <p>Computer Science Graduate</p>
           <p>Faculty of Specific Education</p>
+
         </div>
+
       </article>
 
       <!-- PROFESSIONAL EXPERIENCE -->
 
       <article class="education-card">
+
         <div class="education-icon">
+
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M20 6h-3V4a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zM9 4h6v2H9V4zm11 15H4V8h16v11zM10 10h4v2h-4z"/>
           </svg>
+
         </div>
 
         <div class="education-card-content">
+
           <h3>Professional Experience</h3>
 
           <p class="education-description">
@@ -1250,42 +1608,57 @@ footer {
 
             <a class="certificate-link"
                href="child_library_experience.pdf"
-               target="_blank" rel="noopener">
+               target="_blank"
+               rel="noopener">
+
               <span class="pdf-icon">PDF</span>
               <span>Child's Library</span>
               <span class="certificate-arrow">↗</span>
+
             </a>
 
             <a class="certificate-link"
                href="king_fish_experience.pdf"
-               target="_blank" rel="noopener">
+               target="_blank"
+               rel="noopener">
+
               <span class="pdf-icon">PDF</span>
               <span>King Fish for Investment</span>
               <span class="certificate-arrow">↗</span>
+
             </a>
 
             <a class="certificate-link"
                href="ElTadamun_Hospital_experience.pdf"
-               target="_blank" rel="noopener">
+               target="_blank"
+               rel="noopener">
+
               <span class="pdf-icon">PDF</span>
               <span>El Tadamun Hospital</span>
               <span class="certificate-arrow">↗</span>
+
             </a>
 
           </div>
+
         </div>
+
       </article>
 
       <!-- COURSES & CERTIFICATIONS -->
 
       <article class="education-card">
+
         <div class="education-icon">
+
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 1 9.8 3.2 6.7 2.8 5.3 5.6 2.5 7l.4 3.1L1 12l1.9 1.9-.4 3.1 2.8 1.4 1.4 2.8 3.1-.4L12 23l2.2-2.2 3.1.4 1.4-2.8 2.8-1.4-.4-3.1L23 12l-2.2-1.9.4-3.1-2.8-1.4L17 2.8l-3.1.4L12 1zm0 5a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm0 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/>
           </svg>
+
         </div>
 
         <div class="education-card-content">
+
           <h3>Courses & Certifications</h3>
 
           <p class="education-description">
@@ -1297,35 +1670,55 @@ footer {
 
             <a class="certificate-link"
                href="coding_fundamentals_certificate.pdf"
-               target="_blank" rel="noopener">
+               target="_blank"
+               rel="noopener">
+
               <span class="pdf-icon">PDF</span>
               <span>Coding Fundamentals</span>
               <span class="certificate-arrow">↗</span>
+
             </a>
 
             <a class="certificate-link"
                href="toefl_certificate.pdf"
-               target="_blank" rel="noopener">
+               target="_blank"
+               rel="noopener">
+
               <span class="pdf-icon">PDF</span>
               <span>TOEFL Certificate</span>
               <span class="certificate-arrow">↗</span>
+
             </a>
 
           </div>
+
         </div>
+
       </article>
 
     </div>
+
   </div>
+
 </section>
+
+<!-- SKILLS & ABOUT -->
 
 <section class="profile-section">
 
   <div class="container profile-layout">
 
+    <!-- SKILLS -->
+
     <div class="skills-side" id="skills">
-      <div class="section-label">MY SKILLS</div>
-      <h2 class="section-title">Technical Skills</h2>
+
+      <div class="section-label">
+        MY SKILLS
+      </div>
+
+      <h2 class="section-title">
+        Technical Skills
+      </h2>
 
       <div class="skills-grid">
 
@@ -1386,11 +1779,20 @@ footer {
         </div>
 
       </div>
+
     </div>
 
+    <!-- ABOUT -->
+
     <div class="about-side" id="about">
-      <div class="section-label">GET TO KNOW ME</div>
-      <h2 class="section-title">About Me</h2>
+
+      <div class="section-label">
+        GET TO KNOW ME
+      </div>
+
+      <h2 class="section-title">
+        About Me
+      </h2>
 
       <p class="about-text">
         I'm Nada Galal, a Computer Science graduate with a passion for web
@@ -1405,20 +1807,32 @@ footer {
         <li>Always learning and exploring new technologies</li>
       </ul>
 
-      <a href="https://wa.me/201280559492" target="_blank" rel="noopener" class="btn btn-outline small-btn">
+      <a href="https://wa.me/201280559492"
+         target="_blank"
+         rel="noopener"
+         class="btn btn-outline small-btn">
         Let's Connect &nbsp; →
       </a>
+
     </div>
 
   </div>
+
 </section>
 
+<!-- TEACHING -->
+
 <section class="teaching" id="teaching">
+
   <div class="container">
 
     <div class="teaching-panel">
+
       <div class="teaching-copy">
-        <div class="section-label">SHARING KNOWLEDGE</div>
+
+        <div class="section-label">
+          SHARING KNOWLEDGE
+        </div>
 
         <h2 class="section-title">
           Teaching & Educational Projects
@@ -1429,25 +1843,40 @@ footer {
           activities. I believe technology becomes more exciting when people
           learn by creating.
         </p>
+
       </div>
 
-      <div class="teaching-mark">✧</div>
+      <div class="teaching-mark">
+        ✧
+      </div>
+
     </div>
 
   </div>
+
 </section>
 
+<!-- CONTACT -->
+
 <section class="contact" id="contact">
+
   <div class="container contact-inner">
 
     <div>
-      <div class="section-label">LET'S CONNECT</div>
-      <h2 class="section-title">Get in Touch</h2>
+
+      <div class="section-label">
+        LET'S CONNECT
+      </div>
+
+      <h2 class="section-title">
+        Get in Touch
+      </h2>
 
       <p>
         Have a project, an idea, or an opportunity to discuss?
         I'd be happy to hear from you.
       </p>
+
     </div>
 
     <a href="mailto:nadagalal243@gmail.com"
@@ -1456,11 +1885,15 @@ footer {
     </a>
 
   </div>
+
 </section>
 
 </main>
 
+<!-- FOOTER -->
+
 <footer>
+
   <div class="container footer-inner">
 
     <div class="footer-brand">
@@ -1476,6 +1909,7 @@ footer {
     </div>
 
   </div>
+
 </footer>
 
 </body>
