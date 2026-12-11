@@ -308,7 +308,7 @@ nav a.active {
   align-items:center;
   justify-content:center;
   flex-wrap:wrap;
-  gap:35px;
+  gap:14px 28px;
 }
 
 .specialty-item {
@@ -319,6 +319,15 @@ nav a.active {
   font-size:12px;
   font-weight:600;
   white-space:nowrap;
+}
+
+.specialty-item:not(:last-child)::after {
+  content:"";
+  width:1px;
+  height:20px;
+  background:var(--gold);
+  opacity:.45;
+  margin-left:18px;
 }
 
 .brand-logo {
@@ -559,7 +568,7 @@ section:not(.hero) {
   background:#000;
 }
 
-/* EDUCATION */
+/* EDUCATION - BALANCED & ALIGNED */
 
 .education {
   background:var(--cream);
@@ -572,7 +581,7 @@ section:not(.hero) {
   justify-content:center;
   gap:24px;
   text-align:center;
-  margin-bottom:30px;
+  margin-bottom:32px;
 }
 
 .education-heading::before,
@@ -597,32 +606,42 @@ section:not(.hero) {
 
 .education-grid {
   display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:18px;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:20px;
   align-items:stretch;
 }
 
 .education-card {
-  min-height:112px;
-  background:rgba(255,254,250,.68);
-  border:1px solid rgba(231,223,209,.75);
+  background:var(--white);
+  border:1px solid var(--line);
   border-radius:12px;
-  padding:22px 20px;
+  padding:24px 22px;
   display:flex;
-  align-items:flex-start;
-  gap:17px;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:16px;
   transition:.25s;
 }
 
 .education-card:hover {
   transform:translateY(-3px);
-  box-shadow:0 10px 24px rgba(20,43,70,.06);
+  box-shadow:0 12px 26px rgba(20,43,70,.07);
+}
+
+.education-card-header {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  margin-bottom:10px;
 }
 
 .education-icon {
-  width:48px;
-  height:48px;
+  width:42px;
+  height:42px;
   flex-shrink:0;
+  border-radius:10px;
+  background:var(--blue-soft);
+  border:1px solid rgba(20,43,70,.08);
   display:flex;
   align-items:center;
   justify-content:center;
@@ -630,55 +649,83 @@ section:not(.hero) {
 }
 
 .education-icon svg {
-  width:43px;
-  height:43px;
+  width:23px;
+  height:23px;
   fill:currentColor;
-}
-
-.education-card-content {
-  flex:1;
-  min-width:0;
 }
 
 .education-card h3 {
   color:var(--navy);
   font-family:"Playfair Display",serif;
-  font-size:17px;
-  margin-bottom:8px;
+  font-size:18px;
+  line-height:1.25;
 }
 
-.education-card p {
-  color:var(--muted);
+.education-degree {
+  color:var(--navy2);
+  font-size:12px;
+  font-weight:700;
+  margin-bottom:3px;
+}
+
+.education-faculty {
+  color:var(--gold);
   font-size:11px;
-  line-height:1.7;
+  font-weight:600;
+  margin-bottom:10px;
 }
 
 .education-description {
   color:var(--muted);
-  font-size:11px;
-  line-height:1.8;
-  margin-bottom:14px;
+  font-size:11.5px;
+  line-height:1.75;
+}
+
+.education-tags {
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.education-tag {
+  display:flex;
+  align-items:center;
+  gap:9px;
+  padding:8px 11px;
+  border:1px solid var(--line);
+  border-radius:7px;
+  background:var(--cream);
+  color:var(--navy2);
+  font-size:10.5px;
+  font-weight:600;
+}
+
+.education-tag-dot {
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--gold);
+  flex-shrink:0;
 }
 
 .certificate-list {
   display:flex;
   flex-direction:column;
-  gap:9px;
-  margin-top:13px;
+  gap:8px;
 }
 
 .certificate-link {
   display:flex;
   align-items:center;
   gap:9px;
-  padding:9px 10px;
+  padding:8px 11px;
   border:1px solid var(--line);
-  border-radius:6px;
-  background:rgba(255,254,250,.8);
+  border-radius:7px;
+  background:var(--cream);
   color:var(--navy2);
-  font-size:10px;
+  font-size:10.5px;
   font-weight:600;
-  line-height:1.5;
+  line-height:1.4;
   transition:.2s;
 }
 
@@ -689,8 +736,8 @@ section:not(.hero) {
 }
 
 .pdf-icon {
-  width:25px;
-  height:25px;
+  width:24px;
+  height:24px;
   flex-shrink:0;
   display:flex;
   align-items:center;
@@ -698,7 +745,7 @@ section:not(.hero) {
   border-radius:5px;
   background:var(--blue-soft);
   color:var(--navy);
-  font-size:9px;
+  font-size:8.5px;
   font-weight:700;
 }
 
@@ -706,6 +753,7 @@ section:not(.hero) {
   margin-left:auto;
   color:var(--gold);
   font-size:13px;
+  flex-shrink:0;
 }
 
 /* SKILLS & ABOUT */
@@ -963,6 +1011,14 @@ footer {
     object-position:left center;
   }
 
+  .specialties-inner {
+    gap:12px 18px;
+  }
+
+  .specialty-item:not(:last-child)::after {
+    margin-left:10px;
+  }
+
   .projects-grid {
     grid-template-columns:repeat(2,minmax(0,1fr));
     gap:16px;
@@ -990,12 +1046,15 @@ footer {
   }
 
   .education-grid {
-    gap:12px;
+    gap:14px;
   }
 
   .education-card {
-    padding:18px 14px;
-    gap:12px;
+    padding:18px 15px;
+  }
+
+  .education-card h3 {
+    font-size:16px;
   }
 }
 
@@ -1102,13 +1161,18 @@ footer {
   }
 
   .specialties-inner {
-    gap:13px 18px;
+    gap:10px 12px;
     justify-content:center;
   }
 
   .specialty-item {
     font-size:10px;
-    gap:7px;
+    gap:6px;
+  }
+
+  .specialty-item:not(:last-child)::after {
+    height:15px;
+    margin-left:6px;
   }
 
   .brand-logo {
@@ -1211,39 +1275,15 @@ footer {
 
   .education-grid {
     grid-template-columns:1fr;
-    gap:12px;
+    gap:14px;
   }
 
   .education-card {
-    min-height:90px;
-    padding:17px 20px;
-  }
-
-  .education-icon {
-    width:43px;
-    height:43px;
-  }
-
-  .education-icon svg {
-    width:38px;
-    height:38px;
+    padding:20px 18px;
   }
 
   .education-card h3 {
-    font-size:16px;
-  }
-
-  .education-card p {
-    font-size:10px;
-  }
-
-  .certificate-list {
-    gap:8px;
-  }
-
-  .certificate-link {
-    font-size:10px;
-    padding:9px;
+    font-size:17px;
   }
 
   /* MOBILE SKILLS & ABOUT */
@@ -1670,74 +1710,88 @@ footer {
 
       <article class="education-card">
 
-        <div class="education-icon">
+        <div>
+          <div class="education-card-header">
+            <div class="education-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm-7 9.18V17c0 2.21 3.13 4 7 4s7-1.79 7-4v-4.82l-7 3.82-7-3.82z"/>
+              </svg>
+            </div>
+            <h3>Education</h3>
+          </div>
 
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm-7 9.18V17c0 2.21 3.13 4 7 4s7-1.79 7-4v-4.82l-7 3.82-7-3.82z"/>
-          </svg>
+          <div class="education-degree">Computer Science Graduate</div>
+          <div class="education-faculty">Faculty of Specific Education</div>
 
+          <p class="education-description">
+            Strong academic foundation in programming fundamentals, web
+            technologies, and educational software design.
+          </p>
         </div>
 
-        <div class="education-card-content">
-
-          <h3>Education</h3>
-
-          <p>Computer Science Graduate</p>
-          <p>Faculty of Specific Education</p>
-
+        <div class="education-tags">
+          <div class="education-tag">
+            <span class="education-tag-dot"></span>
+            <span>Programming & Web Development</span>
+          </div>
+          <div class="education-tag">
+            <span class="education-tag-dot"></span>
+            <span>Educational Technology & Scratch</span>
+          </div>
+          <div class="education-tag">
+            <span class="education-tag-dot"></span>
+            <span>Software & Database Fundamentals</span>
+          </div>
         </div>
 
       </article>
 
       <article class="education-card">
 
-        <div class="education-icon">
-
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M20 6h-3V4a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zM9 4h6v2H9V4zm11 15H4V8h16v11zM10 10h4v2h-4z"/>
-          </svg>
-
-        </div>
-
-        <div class="education-card-content">
-
-          <h3>Professional Experience</h3>
+        <div>
+          <div class="education-card-header">
+            <div class="education-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 6h-3V4a2 2 0 0 0-2-2H9a2 2 0 0 0-2 2v2H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zM9 4h6v2H9V4zm11 15H4V8h16v11zM10 10h4v2h-4z"/>
+              </svg>
+            </div>
+            <h3>Professional Experience</h3>
+          </div>
 
           <p class="education-description">
             Practical experience in IT-related work environments, along with
             volunteering experience in a library setting.
           </p>
+        </div>
 
-          <div class="certificate-list">
+        <div class="certificate-list">
 
-            <a class="certificate-link"
-               href="child_library_experience.pdf"
-               target="_blank"
-               rel="noopener">
-              <span class="pdf-icon">PDF</span>
-              <span>Child's Library</span>
-              <span class="certificate-arrow">↗</span>
-            </a>
+          <a class="certificate-link"
+             href="child_library_experience.pdf"
+             target="_blank"
+             rel="noopener">
+            <span class="pdf-icon">PDF</span>
+            <span>Child's Library</span>
+            <span class="certificate-arrow">↗</span>
+          </a>
 
-            <a class="certificate-link"
-               href="king_fish_experience.pdf"
-               target="_blank"
-               rel="noopener">
-              <span class="pdf-icon">PDF</span>
-              <span>King Fish for Investment</span>
-              <span class="certificate-arrow">↗</span>
-            </a>
+          <a class="certificate-link"
+             href="king_fish_experience.pdf"
+             target="_blank"
+             rel="noopener">
+            <span class="pdf-icon">PDF</span>
+            <span>King Fish for Investment</span>
+            <span class="certificate-arrow">↗</span>
+          </a>
 
-            <a class="certificate-link"
-               href="ElTadamun_Hospital_experience.pdf"
-               target="_blank"
-               rel="noopener">
-              <span class="pdf-icon">PDF</span>
-              <span>El Tadamun Hospital</span>
-              <span class="certificate-arrow">↗</span>
-            </a>
-
-          </div>
+          <a class="certificate-link"
+             href="ElTadamun_Hospital_experience.pdf"
+             target="_blank"
+             rel="noopener">
+            <span class="pdf-icon">PDF</span>
+            <span>El Tadamun Hospital</span>
+            <span class="certificate-arrow">↗</span>
+          </a>
 
         </div>
 
@@ -1745,44 +1799,41 @@ footer {
 
       <article class="education-card">
 
-        <div class="education-icon">
-
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 1 9.8 3.2 6.7 2.8 5.3 5.6 2.5 7l.4 3.1L1 12l1.9 1.9-.4 3.1 2.8 1.4 1.4 2.8 3.1-.4L12 23l2.2-2.2 3.1.4 1.4-2.8 2.8-1.4-.4-3.1L23 12l-2.2-1.9.4-3.1-2.8-1.4L17 2.8l-3.1.4L12 1zm0 5a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm0 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/>
-          </svg>
-
-        </div>
-
-        <div class="education-card-content">
-
-          <h3>Courses & Certifications</h3>
+        <div>
+          <div class="education-card-header">
+            <div class="education-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 1 9.8 3.2 6.7 2.8 5.3 5.6 2.5 7l.4 3.1L1 12l1.9 1.9-.4 3.1 2.8 1.4 1.4 2.8 3.1-.4L12 23l2.2-2.2 3.1.4 1.4-2.8 2.8-1.4-.4-3.1L23 12l-2.2-1.9.4-3.1-2.8-1.4L17 2.8l-3.1.4L12 1zm0 5a6 6 0 1 1 0 12 6 6 0 0 1 0-12zm0 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/>
+              </svg>
+            </div>
+            <h3>Courses & Certifications</h3>
+          </div>
 
           <p class="education-description">
             Professional learning and certifications that support my technical
             knowledge and communication skills.
           </p>
+        </div>
 
-          <div class="certificate-list">
+        <div class="certificate-list">
 
-            <a class="certificate-link"
-               href="coding_fundamentals_certificate.pdf"
-               target="_blank"
-               rel="noopener">
-              <span class="pdf-icon">PDF</span>
-              <span>Coding Fundamentals</span>
-              <span class="certificate-arrow">↗</span>
-            </a>
+          <a class="certificate-link"
+             href="coding_fundamentals_certificate.pdf"
+             target="_blank"
+             rel="noopener">
+            <span class="pdf-icon">PDF</span>
+            <span>Coding Fundamentals</span>
+            <span class="certificate-arrow">↗</span>
+          </a>
 
-            <a class="certificate-link"
-               href="toefl_certificate.pdf"
-               target="_blank"
-               rel="noopener">
-              <span class="pdf-icon">PDF</span>
-              <span>TOEFL Certificate</span>
-              <span class="certificate-arrow">↗</span>
-            </a>
-
-          </div>
+          <a class="certificate-link"
+             href="toefl_certificate.pdf"
+             target="_blank"
+             rel="noopener">
+            <span class="pdf-icon">PDF</span>
+            <span>TOEFL Certificate</span>
+            <span class="certificate-arrow">↗</span>
+          </a>
 
         </div>
 
