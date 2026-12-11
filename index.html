@@ -18,7 +18,7 @@
   --cream:#f7f4ed;
   --white:#fffefa;
   --gold:#b99a61;
-  --muted:#737d89;
+  --muted:#5c6672;
   --line:#e7dfd1;
   --blue-soft:#edf2f6;
 }
@@ -382,20 +382,6 @@ section:not(.hero) {
   margin-top:5px;
 }
 
-.view-all {
-  color:var(--navy);
-  font-size:11px;
-  font-weight:700;
-  border-bottom:1px solid var(--gold);
-  padding-bottom:5px;
-  white-space:nowrap;
-  transition:.2s;
-}
-
-.view-all:hover {
-  color:var(--gold);
-}
-
 .projects-grid {
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
@@ -445,10 +431,15 @@ section:not(.hero) {
   transform:scale(1.04);
 }
 
-.project-image-link {
+.project-image-link,
+.project-video-trigger {
   display:block;
   width:100%;
   height:100%;
+  border:0;
+  padding:0;
+  background:none;
+  cursor:pointer;
 }
 
 .project-content {
@@ -489,11 +480,75 @@ section:not(.hero) {
   font-size:11px;
   font-weight:700;
   margin-top:17px;
+  background:none;
+  border:0;
+  padding:0;
+  cursor:pointer;
   transition:.2s;
 }
 
 .project-link:hover {
   color:var(--gold);
+}
+
+/* VIDEO MODAL */
+
+.video-modal {
+  position:fixed;
+  inset:0;
+  background:rgba(10,20,34,.82);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  z-index:999;
+}
+
+.video-modal.open {
+  display:flex;
+}
+
+.video-modal-box {
+  position:relative;
+  width:min(820px,100%);
+  background:var(--navy);
+  border:1px solid rgba(185,154,97,.5);
+  border-radius:12px;
+  padding:18px;
+  box-shadow:0 24px 60px rgba(0,0,0,.45);
+}
+
+.video-modal-close {
+  position:absolute;
+  top:10px;
+  right:14px;
+  background:none;
+  border:0;
+  color:var(--white);
+  font-size:24px;
+  line-height:1;
+  cursor:pointer;
+  padding:4px 8px;
+}
+
+.video-modal-close:hover {
+  color:var(--gold);
+}
+
+.video-modal-title {
+  color:var(--white);
+  font-family:"Playfair Display",serif;
+  font-size:18px;
+  margin-bottom:12px;
+  padding-right:34px;
+}
+
+.video-modal video {
+  width:100%;
+  max-height:72vh;
+  border-radius:8px;
+  display:block;
+  background:#000;
 }
 
 /* EDUCATION */
@@ -1075,12 +1130,7 @@ footer {
 
   .projects-heading .section-intro {
     font-size:11px;
-    max-width:250px;
-  }
-
-  .view-all {
-    font-size:9px;
-    margin-top:23px;
+    max-width:100%;
   }
 
   .projects-grid {
@@ -1480,10 +1530,6 @@ footer {
         </p>
       </div>
 
-      <a href="#contact" class="view-all">
-        View All Projects &nbsp; →
-      </a>
-
     </div>
 
     <div class="projects-grid">
@@ -1533,9 +1579,17 @@ footer {
 
         <div class="project-visual">
 
-          <img class="project-image"
-               src="motherboard-project.png"
-               alt="Motherboard Explorer Scratch educational game">
+          <button type="button"
+                  class="project-video-trigger"
+                  data-video="Motherboard.mp4"
+                  data-title="Motherboard Explorer — Game Preview"
+                  aria-label="Play Motherboard Explorer video">
+
+            <img class="project-image"
+                 src="motherboard-project.png"
+                 alt="Motherboard Explorer Scratch educational game">
+
+          </button>
 
         </div>
 
@@ -1552,9 +1606,12 @@ footer {
             through two playful levels of exploration and discovery.
           </p>
 
-          <a href="#" class="project-link">
+          <button type="button"
+                  class="project-link"
+                  data-video="Motherboard.mp4"
+                  data-title="Motherboard Explorer — Game Preview">
             View Project &nbsp; →
-          </a>
+          </button>
 
         </div>
 
@@ -1565,6 +1622,16 @@ footer {
   </div>
 
 </section>
+
+<!-- VIDEO MODAL -->
+
+<div class="video-modal" id="videoModal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+  <div class="video-modal-box">
+    <button type="button" class="video-modal-close" id="closeVideoModal" aria-label="Close video">×</button>
+    <h3 class="video-modal-title" id="videoModalTitle">Motherboard Explorer</h3>
+    <video id="projectVideoPlayer" controls playsinline preload="metadata"></video>
+  </div>
+</div>
 
 <!-- EDUCATION & EXPERIENCE & CERTIFICATIONS -->
 
@@ -1921,6 +1988,47 @@ footer {
   </div>
 
 </footer>
+
+<script>
+const videoModal = document.getElementById("videoModal");
+const videoPlayer = document.getElementById("projectVideoPlayer");
+const videoTitle = document.getElementById("videoModalTitle");
+const closeVideoBtn = document.getElementById("closeVideoModal");
+
+function openVideoModal(src, title) {
+  videoPlayer.src = src;
+  videoTitle.textContent = title || "Project Preview";
+  videoModal.classList.add("open");
+  videoPlayer.play().catch(() => {});
+}
+
+function closeVideoModal() {
+  videoPlayer.pause();
+  videoPlayer.removeAttribute("src");
+  videoPlayer.load();
+  videoModal.classList.remove("open");
+}
+
+document.querySelectorAll("[data-video]").forEach((el) => {
+  el.addEventListener("click", () => {
+    openVideoModal(el.getAttribute("data-video"), el.getAttribute("data-title"));
+  });
+});
+
+closeVideoBtn.addEventListener("click", closeVideoModal);
+
+videoModal.addEventListener("click", (e) => {
+  if (e.target === videoModal) {
+    closeVideoModal();
+  }
+});
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && videoModal.classList.contains("open")) {
+    closeVideoModal();
+  }
+});
+</script>
 
 </body>
 </html>
