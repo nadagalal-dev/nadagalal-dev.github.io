@@ -256,7 +256,7 @@ nav a.active {
   color:white;
 }
 
-/* ABSTRACT HERO DECORATION */
+/* ABSTRACT FLOW HERO DECORATION */
 
 .hero-visual {
   min-width:0;
@@ -269,94 +269,38 @@ nav a.active {
   isolation:isolate;
 }
 
-.hero-visual::before {
-  content:"";
+.hero-flow {
+  width:100%;
+  height:100%;
   position:absolute;
-  width:470px;
-  height:470px;
-  right:-170px;
-  top:-105px;
-  border:1px solid rgba(185,154,97,.25);
-  border-radius:50%;
-  box-shadow:
-    0 0 0 28px rgba(185,154,97,.035),
-    0 0 0 58px rgba(185,154,97,.025),
-    0 0 0 90px rgba(185,154,97,.018);
+  inset:0;
+  overflow:visible;
 }
 
-.hero-visual::after {
-  content:"";
-  position:absolute;
-  width:540px;
-  height:220px;
-  right:-110px;
-  bottom:-115px;
-  border:2px solid rgba(185,154,97,.42);
-  border-radius:50%;
-  transform:rotate(-19deg);
-  box-shadow:
-    0 -17px 0 -15px rgba(185,154,97,.55),
-    0 -36px 0 -34px rgba(185,154,97,.35),
-    0 -57px 0 -55px rgba(185,154,97,.22);
+.hero-flow path {
+  fill:none;
+  stroke-linecap:round;
+  stroke-linejoin:round;
 }
 
-.hero-decoration {
-  position:absolute;
-  width:330px;
-  height:330px;
-  right:15px;
-  top:45px;
-  border-radius:50%;
-  background:radial-gradient(
-    circle,
-    rgba(185,154,97,.09) 0%,
-    rgba(185,154,97,.035) 45%,
-    transparent 72%
-  );
+.hero-flow .flow-gold {
+  stroke:rgba(185,154,97,.65);
+  stroke-width:1.4;
 }
 
-.hero-decoration::before,
-.hero-decoration::after {
-  content:"";
-  position:absolute;
-  border-radius:50%;
-  border:1px solid rgba(185,154,97,.2);
+.hero-flow .flow-navy {
+  stroke:rgba(20,43,70,.20);
+  stroke-width:1.5;
 }
 
-.hero-decoration::before {
-  inset:25px;
+.hero-flow .flow-light {
+  stroke:rgba(185,154,97,.30);
+  stroke-width:1;
 }
 
-.hero-decoration::after {
-  inset:55px;
-}
-
-.hero-dot {
-  position:absolute;
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:var(--gold);
-  opacity:.7;
-}
-
-.hero-dot.dot-one {
-  top:90px;
-  right:105px;
-}
-
-.hero-dot.dot-two {
-  top:205px;
-  right:35px;
-  width:5px;
-  height:5px;
-}
-
-.hero-dot.dot-three {
-  bottom:85px;
-  right:210px;
-  width:6px;
-  height:6px;
+.hero-flow .flow-fill {
+  fill:url(#flowGradient);
+  stroke:none;
 }
 
 /* SPECIALTIES */
@@ -957,23 +901,6 @@ footer {
     height:360px;
   }
 
-  .hero-visual::before {
-    width:390px;
-    height:390px;
-    right:-170px;
-  }
-
-  .hero-visual::after {
-    width:430px;
-    right:-130px;
-  }
-
-  .hero-decoration {
-    width:280px;
-    height:280px;
-    right:-5px;
-  }
-
   .projects-grid {
     grid-template-columns:repeat(2,minmax(0,1fr));
     gap:16px;
@@ -1483,11 +1410,62 @@ footer {
 
     </div>
 
+    <!-- FLOW DECORATION -->
+
     <div class="hero-visual" aria-hidden="true">
-      <div class="hero-decoration"></div>
-      <span class="hero-dot dot-one"></span>
-      <span class="hero-dot dot-two"></span>
-      <span class="hero-dot dot-three"></span>
+
+      <svg class="hero-flow" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid meet">
+
+        <defs>
+          <linearGradient id="flowGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#b99a61" stop-opacity=".12"/>
+            <stop offset="55%" stop-color="#edf2f6" stop-opacity=".35"/>
+            <stop offset="100%" stop-color="#b99a61" stop-opacity=".02"/>
+          </linearGradient>
+        </defs>
+
+        <path class="flow-fill"
+          d="M190 95
+             C275 35 370 65 435 120
+             C500 175 510 240 455 290
+             C400 340 310 325 250 275
+             C190 225 130 155 190 95Z"/>
+
+        <path class="flow-gold"
+          d="M75 265
+             C155 210 175 135 265 105
+             C355 75 425 105 485 165
+             C530 210 535 260 585 285"/>
+
+        <path class="flow-navy"
+          d="M35 310
+             C125 275 175 195 250 165
+             C335 130 420 155 475 210
+             C520 255 545 300 600 315"/>
+
+        <path class="flow-light"
+          d="M100 365
+             C185 315 205 245 295 220
+             C385 195 455 225 515 275
+             C545 300 565 330 600 345"/>
+
+        <path class="flow-gold"
+          d="M155 35
+             C220 75 260 95 330 85
+             C410 75 460 35 520 15"/>
+
+        <path class="flow-light"
+          d="M15 215
+             C100 170 125 105 205 65
+             C280 28 365 35 425 65"/>
+
+        <path class="flow-navy"
+          d="M220 400
+             C295 355 350 350 420 370
+             C480 385 525 405 590 395"/>
+
+      </svg>
+
     </div>
 
   </div>
